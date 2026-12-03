@@ -1,0 +1,1207 @@
+<!doctype html>
+<html lang="es" data-type="software" data-radius="soft" data-ground="sky" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Convoca: partidos de fútbol amateur en Bogotá</title>
+<meta name="description" content="Conecta con jugadores verificados por nivel y horario en canchas de Bogotá. Registro gratuito y comisión de $1.500 por cupo asegurado.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Convoca: partidos de fútbol amateur en Bogotá">
+<meta property="og:description" content="Conecta con jugadores verificados por nivel y horario en canchas de Bogotá. Piloto MVP con Fair Play y pagos retenidos.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f6f8">
+<!-- <link rel="canonical" href="https://jugaconvoca.com/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/moments/letters-assemble/moment.css">
+
+<style>
+:root {
+  --p-bg: #f4f6f8; --p-surface: #ffffff; --p-ink: #141c24; --p-muted: #4b5e70;
+  --p-accent: #163a5c; --p-accent-ink: #f4f6f8; --p-action: #163a5c; --p-action-ink: #f4f6f8;
+  --p-inv-bg: #141c24; --p-inv-surface: #212930; --p-inv-ink: #f4f6f8; --p-inv-muted: #a9b5c0;
+  --p-inv-accent: #f4f6f8; --p-inv-accent-ink: #141c24; --p-inv-action: #f4f6f8; --p-inv-action-ink: #141c24;
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-text: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 600;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.038em;
+  --ly-scale: 0.88;
+  --t-h2: clamp(26px, 2.2vw, 36px);
+}
+</style>
+
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
+
+<style>
+/* Browser surfaces & typographic craft */
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav) + 16px); }
+::selection { background: rgba(22, 58, 92, 0.16); color: #141c24; }
+input, select, textarea { caret-color: #163a5c; }
+a { text-underline-offset: 3px; }
+.price, .ui-win__age, .ui-win__nav em, .cv-meta, .pc-row, .cv-num { font-variant-numeric: tabular-nums; }
+* { scrollbar-width: thin; scrollbar-color: #c2ced9 transparent; }
+
+.cv-mark { width: 24px; height: 24px; flex: 0 0 auto; display: inline-block; }
+
+/* Navigation active indicator & 320px safety */
+.nav__link.is-current { color: var(--action); font-weight: 600; }
+.nav__link.is-current::after { transform: scaleX(1); }
+.menu-card .panel { --p-h: auto; padding: 14px; display: grid; place-items: center; background: #eaf0f5; border: 1px solid #dbe4ed; }
+.menu-card .panel .ui { width: 100%; box-shadow: 0 4px 14px -6px rgba(20, 28, 36, 0.16); }
+
+/* Natural section rhythm — eliminates dead 400px+ gaps before footer */
+main > section.section,
+main > section.section.g2 {
+  height: auto;
+  min-height: 0;
+  padding-block: clamp(72px, 7.5vw, 108px);
+}
+main > section.section.g2 > .wrap {
+  display: grid;
+  grid-template-rows: auto;
+  row-gap: clamp(24px, 3vw, 36px);
+}
+main > section.section > .wrap { height: auto; }
+main > section.section > .wrap > .fill { flex: none; }
+footer.closing { height: auto; min-height: 0; padding-block: clamp(72px, 7vw, 104px) clamp(40px, 4vw, 56px); }
+.close--word .close__word { line-height: 1.06; overflow: visible; padding-top: 6px; margin-top: clamp(28px, 4vw, 48px); }
+
+/* Hero triptych polish */
+.hero--triptych { height: auto; min-height: min(86svh, 780px); padding-block: calc(var(--nav) + clamp(32px, 4.5vw, 56px)) clamp(44px, 5vw, 68px); }
+.hero--triptych > .wrap { height: auto; }
+.hero--triptych .hero-text.hero__grid { height: auto; grid-template-rows: auto; align-items: center; }
+.hero--triptych .hero__cta {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  align-content: center;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #dce5ee;
+}
+.hero--triptych .hero__cta-note { font-size: 13.5px; line-height: 1.45; color: var(--muted); margin: 0; }
+.hero--triptych .hero__cta .btn { height: var(--btn-h); font-size: 15px; width: 100%; justify-content: center; }
+.hero--triptych .hero__cta-link { font-size: 14px; font-weight: 500; color: var(--action); display: inline-flex; align-items: center; gap: 6px; padding-block: 4px; }
+.hero--triptych .hero__cta-link:hover { text-decoration: underline; }
+
+/* Hero triptych collage pieces */
+.ly-collage { container-type: inline-size; width: 100%; min-height: 410px; }
+.ly-collage .ly-piece { box-shadow: 0 2px 4px rgb(20 28 36 / .06), 0 20px 44px -20px rgb(20 28 36 / .28); }
+.ly-collage .ly-piece.pc-card { background: #ffffff; color: #141c24; padding: 3.4cqw 3.8cqw; display: grid; align-content: start; gap: 1.7cqw; font: 400 max(13px, 1.85cqw)/1.35 var(--font-text); border: 1px solid rgba(20, 28, 36, 0.08); }
+.ly-collage .ly-piece.pc-card--navy { background: #163a5c; color: #f4f6f8; border-color: rgba(244, 246, 248, 0.08); }
+.ly-collage .ly-piece.pc-card--dark { background: #141c24; color: #f4f6f8; border-color: rgba(244, 246, 248, 0.08); }
+.pc-meta { font: 500 max(12.5px, 1.65cqw)/1.25 var(--font-text); color: #4b5e70; display: flex; align-items: center; gap: 6px; }
+.pc-card--navy .pc-meta, .pc-card--dark .pc-meta { color: #c7d6e3; }
+.pc-title { margin: 0; font: 600 max(14.5px, 3.1cqw)/1.18 var(--font-display); letter-spacing: -0.02em; color: inherit; }
+.pc-row { display: flex; justify-content: space-between; align-items: center; gap: 1.5cqw; padding-top: 1.5cqw; border-top: 1px solid rgb(20 28 36 / .09); white-space: nowrap; }
+.pc-card--navy .pc-row, .pc-card--dark .pc-row { border-top-color: rgb(244 246 248 / .15); }
+.pc-pill { display: inline-block; padding: 0.45cqw 1.45cqw; border-radius: 99px; font: 600 max(12px, 1.55cqw)/1.2 var(--font-text); background: #e8eef3; color: #163a5c; white-space: nowrap; }
+.pc-pill--warn { background: #fff3e0; color: #7a3b00; }
+.pc-pill--ok { background: #e6f5ec; color: #135d3a; }
+.pc-card--navy .pc-pill, .pc-card--dark .pc-pill { background: rgb(244 246 248 / .16); color: #f4f6f8; }
+.pc-bar { height: 1.25cqw; border-radius: 99px; background: rgb(244 246 248 / .2); overflow: hidden; }
+.pc-bar i { display: block; height: 100%; background: #9fd3b8; border-radius: 99px; }
+.pc-corner-pad { padding-right: 9cqw; }
+
+/* UI kit contrast & spacing overrides (WCAG AA >= 6:1 on white/light surfaces) */
+.ui {
+  --u-bg: #ffffff;
+  --u-muted: #4b5e70;
+  --u-soft: #4b5e70;
+}
+.app .ui-win .ui-win__cols { height: auto; padding: 9px 16px; }
+.ui-win__nav,
+.cv-tab-item {
+  appearance: none;
+  font-family: var(--font-text);
+}
+.ui-win__nav {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.ui-win__nav:hover { background: #eef3f8; color: #141c24; }
+
+/* Embedded interactive app-frame prototype */
+.app.ui {
+  display: grid;
+  grid-template-columns: minmax(0, 5.2fr) minmax(0, 6.8fr);
+  margin-top: var(--s-6);
+  background: #ffffff;
+  border: 1px solid #d5dfe9;
+  border-radius: 14px;
+  box-shadow: 0 2px 6px rgba(20, 28, 36, 0.05), 0 20px 44px -24px rgba(20, 28, 36, 0.22);
+  overflow: hidden;
+}
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane > .ui-panel { width: 100%; height: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.app .ui-win__body { min-height: 418px; }
+.app .ui-win__main { max-height: 418px; overflow-y: auto; }
+.app .ui-win__row { height: 42px; cursor: pointer; transition: background-color 140ms var(--ease); }
+.app .ui-win__row:hover { background: #f2f6fa; }
+.app .ui-win__row.is-selected { background: #e8f0f7; }
+.app .ui-win__row:focus-visible { outline: 2px solid #163a5c; outline-offset: -2px; }
+.app .ui-win__age { white-space: nowrap; }
+.app .ui-win__cols, .app .ui-win__row { grid-template-columns: 24px minmax(88px, 1.05fr) minmax(0, 1.1fr) auto auto; }
+
+.cv-filter-bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--u-line); background: #f9fbfd; }
+.cv-tab-item {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 32px; padding: 5px 11px; border-radius: 8px;
+  border: 1px solid #d4dde6; background: #ffffff;
+  font: 500 13px/1 var(--font-text); color: #141c24;
+  cursor: pointer; user-select: none;
+  transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+}
+.cv-tab-item:hover { background: #eef3f8; border-color: #b4c4d4; }
+.cv-tab-item.is-on { background: #163a5c; border-color: #163a5c; color: #f4f6f8; }
+.cv-tab-item.is-on:hover { background: #102c47; }
+
+.cv-open { padding: 20px 24px 22px; display: grid; gap: 14px; align-content: start; height: 100%; overflow-y: auto; background: #ffffff; color: #141c24; font-family: var(--font-text); }
+.cv-open__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 12px; padding-bottom: 12px; border-bottom: 1px solid #e4eaf0; }
+.cv-open__title { margin: 0; font: 600 19px/1.22 var(--font-display); letter-spacing: -0.02em; color: #141c24; }
+.cv-open__sub { margin: 4px 0 0; font-size: 13.5px; color: #4b5e70; }
+.cv-tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cv-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12.5px; font-weight: 600; line-height: 1.2;
+  padding: 4px 9px; border-radius: 99px;
+  background: #edf2f7; color: #163a5c; white-space: nowrap; flex-shrink: 0;
+}
+.cv-badge--ok { background: #e8f6ee; color: #145e3a; }
+.cv-badge--warn { background: #fff3e0; color: #7a3b00; }
+.cv-badge--done { background: #e7edf2; color: #4b5e70; }
+
+.cv-roster { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.cv-roster li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; background: #f4f6f8; font-size: 13.5px; }
+.cv-roster__who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.cv-av { width: 30px; height: 30px; border-radius: 50%; background: #163a5c; color: #f4f6f8; font-size: 12px; font-weight: 600; display: grid; place-items: center; flex-shrink: 0; }
+.cv-meta { font-size: 13px; color: #4b5e70; }
+.cv-fp-pill { font-size: 13px; font-weight: 600; color: #163a5c; white-space: nowrap; display: inline-flex; align-items: center; gap: 3px; }
+
+.cv-checkout { border-top: 1px solid #e4eaf0; padding-top: 12px; display: grid; gap: 10px; }
+.cv-pay-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; justify-content: space-between; }
+.cv-pay-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.cv-star-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  min-width: 44px; min-height: 40px; padding: 6px 9px; border-radius: 8px;
+  border: 1px solid #d4dde6; background: #ffffff; color: #4b5e70;
+  font: 600 13px/1 var(--font-text); cursor: pointer;
+  transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+}
+.cv-star-btn:hover { background: #eef3f8; border-color: #9fb4c4; }
+.cv-star-btn.is-on { background: #163a5c; border-color: #163a5c; color: #f9d24c; }
+.cv-star-btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+.cv-form { display: grid; gap: 10px; }
+.cv-form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cv-f { display: grid; gap: 4px; }
+.cv-f label { font-size: 13px; font-weight: 600; color: #141c24; }
+.cv-f input, .cv-f select { min-height: 42px; padding: 7px 11px; border: 1px solid #c5d1dd; border-radius: 8px; font: 400 14px/1.3 var(--font-text); color: #141c24; background: #ffffff; }
+.cv-f input:focus, .cv-f select:focus { outline: 2px solid #2e6690; outline-offset: 1px; border-color: #2e6690; }
+.cv-chk { display: flex; gap: 9px; align-items: flex-start; font-size: 13px; line-height: 1.42; color: #141c24; background: #f4f6f8; padding: 10px 12px; border-radius: 8px; }
+.cv-chk input { width: 17px; height: 17px; margin-top: 2px; accent-color: #163a5c; flex-shrink: 0; }
+.cv-status { padding: 10px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 500; background: #e8f6ee; color: #145e3a; }
+.cv-status--err { background: #fef2f2; color: #9c1a1a; }
+.cv-mobile-tabs { display: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--u-line); background: #f4f6f8; }
+.cv-mobile-tabs .cv-tab-item { min-width: 0; padding: 4px 4px; }
+.cv-mobile-picker { display: none; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid #e4eaf0; min-width: 0; }
+.cv-mobile-picker__pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.cv-mobile-picker select { width: 100%; max-width: 100%; }
+.btn[disabled] { opacity: 0.56; cursor: not-allowed; pointer-events: none; }
+
+/* Feature cards — framed cleanly with generous inset padding, zero bottom-cut clipping */
+#funciones .card--row { gap: 10px; }
+#funciones .card--row p { max-width: 52ch; color: var(--muted); }
+#funciones .panel {
+  --p-h: auto;
+  height: auto;
+  min-height: 292px;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  background: #e9eff5;
+  border: 1px solid #dbe4ed;
+  border-radius: 14px;
+  margin-top: 6px;
+}
+#funciones .panel--flat { background: #e9eff5; padding: 18px; }
+#funciones .panel > .ui { width: min(100%, 380px); box-shadow: 0 2px 4px rgba(20, 28, 36, 0.05), 0 14px 28px -14px rgba(20, 28, 36, 0.2); }
+#funciones .ui-notify__list { display: grid; gap: 8px; }
+#funciones .ui-note { background: #ffffff; border: 1px solid #dce5ee; border-radius: 10px; box-shadow: 0 1px 2px rgba(20, 28, 36, 0.04); }
+
+/* Manifesto statement */
+#manifiesto { padding-block: clamp(80px, 9vw, 128px); }
+#manifiesto .mo-la__sub { color: var(--ink); max-width: 62ch; margin-top: 20px; line-height: 1.6; }
+
+/* Pricing & FAQ visual panels */
+#planes .section-head { margin-bottom: 28px; }
+#planes .card--plan { padding: 24px; gap: 12px; background: #ffffff; border: 1px solid #d8e2ec; border-radius: 16px; }
+#planes .card--plan.is-featured { border-color: #163a5c; box-shadow: 0 12px 32px -20px rgba(22, 58, 92, 0.28); }
+#planes .plan__list { margin: 2px 0 0; gap: 7px; }
+#planes .card--plan > .panel.cv-plan-vis {
+  --p-h: auto;
+  height: auto;
+  margin-top: 10px;
+  margin-bottom: 0;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #dce5ee;
+  background: #e8eef4;
+}
+#preguntas .cv-faq-vis.panel {
+  --p-h: auto;
+  height: auto;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid #dce5ee;
+  background: #e8eef4;
+}
+.cv-flow-svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+#preguntas .faq { display: grid; gap: 0; align-content: start; }
+#preguntas .faq__item { padding-block: 18px; border-top: 1px solid #d8e2ec; }
+#preguntas .faq__item:first-child { padding-top: 4px; border-top: 0; }
+#preguntas .faq__item h3 { font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; margin-bottom: 6px; color: var(--ink); }
+#preguntas .faq__item p { font-size: 15px; line-height: 1.55; color: var(--muted); max-width: 60ch; }
+
+/* Responsive tuning across 1279, 1024, 820, 768, 390, 320 */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .app.ui { grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr); }
+  #funciones .panel { min-height: 268px; padding: 20px; }
+}
+@media (max-width: 1023px) {
+  .hero--triptych { min-height: 0; }
+  .hero--triptych .hero__cta { justify-items: stretch; }
+  .hero--triptych .ly-collage { width: 100%; height: 360px; min-height: 360px; flex: none; margin-block: 24px; }
+  .app.ui { grid-template-columns: minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 256px; overflow: hidden; }
+  .app .ui-win__body { min-height: 0; grid-template-columns: minmax(0, 1fr); }
+  .app .ui-win__main { max-height: 170px; }
+  .app .ui-win__side { display: none; }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  .cv-mobile-tabs { display: grid; }
+  .cv-mobile-tabs .cv-tab-item { min-height: 44px; padding: 4px 6px; font-size: 13px; }
+  #funciones .panel { min-height: 240px; padding: 20px; }
+}
+@media (max-width: 639px) {
+  .nav__bar { gap: 8px; }
+  .hero--triptych .ly-collage { width: 100%; height: 280px; min-height: 280px; margin-block: 18px; }
+  .ly-collage .ly-piece.pc-card { padding: 3.2cqw 3.4cqw; gap: 1.5cqw; }
+  .pc-row { font-size: 12.5px; }
+  .pc-card--hide-sm { display: none; }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+  .cv-mobile-picker { display: grid; }
+  .cv-open { padding: 14px 16px 18px; gap: 12px; }
+  .cv-pay-row { flex-direction: column; align-items: stretch; }
+  .cv-pay-row .btn { width: 100%; min-height: 44px; }
+  .cv-form-2 { grid-template-columns: 1fr; }
+  #funciones .panel { min-height: 0; padding: 16px; }
+  #planes .card--plan { padding: 18px; gap: 10px; }
+  #manifiesto .mo-la__type { font-size: clamp(46px, 14vw, 72px); line-height: 1.06; }
+  #manifiesto .mo-la__sub { margin-top: 18px; }
+}
+@media (max-width: 380px) {
+  .nav__bar { gap: 6px; justify-content: space-between; }
+  .nav:not(.is-open) .nav__actions { display: none; }
+  .nav__toggle { margin-left: auto; flex: 0 0 auto; }
+  .cv-mobile-tabs .cv-tab-item { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<!-- type: software
+     deal: hero triptych, nav nav-cards, close close-word, footer footer-dark, rhythm space, buttons solid, mark client-svg, lit-ground sage, card-ground grain-gradient, palette brand (#f4f6f8/#141c24/#163a5c), type manrope (2nd dealt pairing: funnel failed hero-lines stress at 34 chars)
+     moments: letters-assemble (section #manifiesto) -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Saltar al contenido</a>
+    <a class="nav__logo" href="#top">
+      <svg class="cv-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#163A5C"/>
+        <path d="M32 13 C42.5 19.5 47 29.5 44.5 39.5 C42.2 47.5 21.8 47.5 19.5 39.5 C17 29.5 21.5 19.5 32 13 Z" fill="none" stroke="#F4F6F8" stroke-width="3.6" stroke-linejoin="round"/>
+        <polygon points="32,26 37.5,30 35.4,36.5 28.6,36.5 26.5,30" fill="#F4F6F8"/>
+      </svg>
+      Convoca
+    </a>
+    <nav class="nav__links" aria-label="Navegación principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#prototipo">Prototipo <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="#prototipo">
+              <div class="panel">
+                <div class="ui ui-notify"><ul class="ui-notify__list"><li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="1">T5</span><span class="ui-note__text"><span class="ui-note__title">Teusaquillo 5 · Mixto<time>19:00</time></span><span class="ui-note__body">Faltan 2 cupos · Nivel medio</span></span></li></ul></div>
+              </div>
+              <span class="t-card">Prototipo interactivo</span>
+              <span class="t-small muted">Filtra partidos por zona, nivel y modalidad</span>
+            </a>
+            <a class="menu-card span-4" href="#funciones">
+              <div class="panel">
+                <div class="ui ui-panel ui-checks"><div class="ui-checks__head"><div class="ui-title">Confianza activa</div><span class="ui-spacer"></span><div class="ui-meta">2 de 2</div></div><ul class="ui-checks__list"><li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Identidad y foto real</span></li><li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Consentimiento Ley 1581</span></li></ul></div>
+              </div>
+              <span class="t-card">Funciones de Convoca</span>
+              <span class="t-small muted">Fair Play visible sin exponer tu celular</span>
+            </a>
+            <a class="menu-card span-4" href="app.html">
+              <div class="panel">
+                <div class="ui ui-panel ui-checks"><div class="ui-checks__head"><div class="ui-title">Vista móvil 390 px</div><span class="ui-spacer"></span><div class="ui-meta">7 pantallas</div></div><ul class="ui-checks__list"><li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Reserva y pago simulado</span></li><li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Código QR y soporte</span></li></ul></div>
+              </div>
+              <span class="t-card">Aplicación móvil</span>
+              <span class="t-small muted">Recorrido interactivo en pantalla de celular</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#funciones">Funciones</a></div>
+      <div class="nav__item"><a class="nav__link" href="#planes">Precios</a></div>
+      <div class="nav__item"><a class="nav__link" href="#preguntas">Preguntas</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="app.html">Vista móvil</a>
+      <a class="btn btn--primary" href="#prototipo">Ver prototipo</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- SCREEN 1: HERO TRIPTYCH -->
+  <section class="hero hero--triptych" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="span-3">
+        <h1 id="hero-h">Fútbol amateur en Bogotá</h1>
+        <p class="hero__lead">Conecta con jugadores verificados por nivel y horario en canchas de Bogotá. Piloto con comisión fija de $1.500 por cupo asegurado.</p>
+      </div>
+
+      <div class="ly-collage span-6 start-4" role="img" aria-label="Pantallas del prototipo de Convoca mostrando convocatorias abiertas en Bogotá, verificación Fair Play y control de recaudo">
+        <div class="ly-collage__set is-on">
+          <div class="ly-piece pc-card pc-card--navy" style="left: 4%; top: 5%; width: 58%">
+            <span class="pc-meta">Convocatoria · Teusaquillo</span>
+            <p class="pc-title">Cancha Teusaquillo 5</p>
+            <div class="pc-row"><span>Hoy · 19:00</span><span class="pc-pill">2 cupos</span></div>
+            <div class="pc-row"><span>Fútbol 5 · Mixto</span><span>Medio</span></div>
+            <div class="pc-row pc-card--hide-sm"><span>Cuota total</span><span>$17.500</span></div>
+          </div>
+          <div class="ly-piece pc-card" style="left: 40%; top: 45%; width: 56%; height: 51%">
+            <span class="pc-meta">Retención · Nequi</span>
+            <p class="pc-title">Cupo asegurado</p>
+            <div class="pc-row"><span>Cancha</span><span>$16.000</span></div>
+            <div class="pc-row"><span>Gestión</span><span>$1.500</span></div>
+            <div class="pc-row pc-corner-pad"><span>Plazo 4 h</span><span class="pc-pill pc-pill--ok">Activo</span></div>
+          </div>
+          <div class="ly-piece pc-card pc-card--hide-sm" style="left: 4%; top: 62%; width: 34%">
+            <span class="pc-meta">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#163a5c" stroke-width="1.6" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
+              GPS puntual
+            </span>
+            <div class="pc-row"><span>Solo al buscar</span></div>
+            <div class="pc-row"><span class="pc-pill pc-pill--ok">Ley 1581</span></div>
+          </div>
+        </div>
+
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece pc-card" style="left: 4%; top: 8%; width: 56%">
+            <span class="pc-meta">Confianza previa</span>
+            <p class="pc-title">Perfil verificado</p>
+            <div class="pc-row"><span>Identidad</span><span class="pc-pill pc-pill--ok">Validado</span></div>
+            <div class="pc-row"><span>Celular</span><span>Oculto</span></div>
+            <div class="pc-row"><span>Fair Play</span><span>4.8 / 5</span></div>
+          </div>
+          <div class="ly-piece pc-card pc-card--dark" style="left: 40%; top: 46%; width: 56%; height: 50%">
+            <span class="pc-meta">Sin exclusión</span>
+            <p class="pc-title">Jugador nuevo</p>
+            <div class="pc-row"><span>Etiqueta</span><span class="pc-pill">Por verificar</span></div>
+            <div class="pc-row pc-corner-pad"><span>Inicio</span><span>3 partidos</span></div>
+          </div>
+        </div>
+
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece pc-card pc-card--navy" style="left: 4%; top: 6%; width: 58%">
+            <span class="pc-meta">Organizador Pro</span>
+            <p class="pc-title">Recaudo grupal</p>
+            <div class="pc-row"><span>Pagados</span><span>9 de 10</span></div>
+            <div class="pc-bar"><i style="width:90%"></i></div>
+            <div class="pc-row"><span>Alerta</span><span class="pc-pill">1 cupo</span></div>
+          </div>
+          <div class="ly-piece pc-card" style="left: 40%; top: 46%; width: 56%; height: 50%">
+            <span class="pc-meta">Bogotá · Hoy</span>
+            <div class="pc-row"><span>El Salitre</span><span class="pc-pill pc-pill--warn">1 cupo</span></div>
+            <div class="pc-row"><span>La 63</span><span>2 cupos</span></div>
+            <div class="pc-row pc-corner-pad"><span>Modelia</span><span class="pc-pill pc-pill--ok">Activo</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="span-3 start-10 hero__cta">
+        <p class="hero__cta-note">Piloto activo en 6 localidades de Bogotá. Registro gratuito sin tarjeta.</p>
+        <a class="btn btn--primary" href="#prototipo">Probar el prototipo</a>
+        <a class="hero__cta-link" href="app.html">Abrir vista móvil 390 px <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- SCREEN 2: INTERACTIVE APP-FRAME PROTOTYPE -->
+  <section class="section" id="prototipo" aria-labelledby="proto-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <h2 id="proto-h">Prototipo interactivo de Convoca</h2>
+        </div>
+        <div class="span-6 start-7 stack-3">
+          <p>Filtra partidos en Bogotá, revisa perfiles verificados, separa un cupo con Nequi o prueba el registro Ley 1581.</p>
+          <a class="link" href="app.html">Abrir vista móvil completa</a>
+        </div>
+      </div>
+
+      <div class="ui app fill" data-visual role="region" aria-label="Prototipo navegable de Convoca">
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Convoca <i>/</i> <b id="crumbLabel">Partidos</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-meta" id="appUserChip">Piloto Bogotá</span>
+            </div>
+            <div class="cv-filter-bar" role="group" aria-label="Filtros del prototipo">
+              <button type="button" class="cv-tab-item is-on" aria-pressed="true" data-p-mod="Todos">Todos</button>
+              <button type="button" class="cv-tab-item" aria-pressed="false" data-p-mod="Mixto">Mixto</button>
+              <button type="button" class="cv-tab-item" aria-pressed="false" data-p-mod="Femenino">Femenino</button>
+              <button type="button" class="cv-tab-item" aria-pressed="false" data-p-mod="Masculino">Masculino</button>
+              <button type="button" class="cv-tab-item" aria-pressed="false" data-p-lvl="Medio">Nivel medio</button>
+            </div>
+            <div class="ui-win__body">
+              <div class="ui-win__side" role="tablist" aria-label="Módulos del prototipo">
+                <button type="button" class="ui-win__nav is-on" role="tab" aria-selected="true" data-p-tab="matches">Partidos<em id="sideCount">9</em></button>
+                <button type="button" class="ui-win__nav" role="tab" aria-selected="false" data-p-tab="register">Registro</button>
+                <button type="button" class="ui-win__nav" role="tab" aria-selected="false" data-p-tab="create">Convocar</button>
+                <button type="button" class="ui-win__nav" role="tab" aria-selected="false" data-p-tab="confirm">Reserva</button>
+                <span class="ui-win__label">Ayuda</span>
+                <button type="button" class="ui-win__nav" role="tab" aria-selected="false" data-p-tab="support"><span class="ui-win__hash">#</span>Soporte</button>
+              </div>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Cancha</span><span>Detalle</span><span>Cupos</span><span>Hora</span></div>
+                <ul class="ui-win__rows" id="protoMatchRows"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="app__pane app__pane--open">
+          <div class="cv-mobile-tabs" role="tablist" aria-label="Pantallas del prototipo">
+            <button type="button" class="cv-tab-item is-on" role="tab" aria-selected="true" data-p-tab="matches">Partido</button>
+            <button type="button" class="cv-tab-item" role="tab" aria-selected="false" data-p-tab="register">Registro</button>
+            <button type="button" class="cv-tab-item" role="tab" aria-selected="false" data-p-tab="create">Convocar</button>
+            <button type="button" class="cv-tab-item" role="tab" aria-selected="false" data-p-tab="support">Soporte</button>
+          </div>
+          <div class="cv-open ui ui-panel" id="protoOpenPane"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENS 3-4: FEATURES 2x2 -->
+  <section class="section g2" id="funciones" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="features-h">Funciones de Convoca para cada partido. <span class="muted">Respaldadas en 52 encuestas en Bogotá.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Alertas de cupos faltantes</h3>
+            <p>Notifica a jugadores cercanos por horario y nivel antes de cancelar la cancha.</p>
+            <div class="panel">
+              <div class="ui ui-notify" data-ui="notify">
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">1 cupo en Teusaquillo<time>ahora</time></span><span class="ui-note__body">Fútbol 5 mixto · 19:00</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Ver</span></li>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="5">LV</span><span class="ui-note__text"><span class="ui-note__title">Laura V. confirmó<time>4m</time></span><span class="ui-note__body">El Salitre · Fair Play 4.8</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Equipo listo en La 63<time>12m</time></span><span class="ui-note__body">10 jugadores verificados</span></span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--row card--open span-6">
+            <h3>Privacidad y verificación KYC</h3>
+            <p>Pide foto real antes del partido y limita el GPS al momento de búsqueda.</p>
+            <div class="panel">
+              <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                <div class="ui-head">
+                  <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
+                  <div class="ui-title">Controles del perfil</div>
+                  <span class="ui-spacer"></span>
+                  <div class="ui-meta" data-tg-count>3 de 4</div>
+                </div>
+                <ul class="ui-toggles__list">
+                  <li class="ui-tg">
+                    <span class="ui-tg__text"><span class="ui-tg__label">GPS solo al buscar</span><span class="ui-tg__sub">Sin rastreo continuo</span></span>
+                    <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="GPS solo al buscar"><i></i></button>
+                  </li>
+                  <li class="ui-tg">
+                    <span class="ui-tg__text"><span class="ui-tg__label">Perfiles verificados</span><span class="ui-tg__sub">Foto real e identidad</span></span>
+                    <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Perfiles verificados"><i></i></button>
+                  </li>
+                  <li class="ui-tg">
+                    <span class="ui-tg__text"><span class="ui-tg__label">Ocultar celular</span><span class="ui-tg__sub">Privacidad Ley 1581</span></span>
+                    <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Ocultar celular"><i></i></button>
+                  </li>
+                  <li class="ui-tg">
+                    <span class="ui-tg__text"><span class="ui-tg__label">Nivel intenso</span><span class="ui-tg__sub">Filtro de ritmo</span></span>
+                    <button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Nivel intenso"><i></i></button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Recaudo del organizador</h3>
+          <p>Retiene cada cuota antes del juego para eliminar cobros manuales en WhatsApp.</p>
+          <div class="panel">
+            <div class="ui ui-panel ui-checks" data-ui="checklist">
+              <div class="ui-checks__head">
+                <div class="ui-title">Control del partido</div>
+                <span class="ui-spacer"></span>
+                <div class="ui-meta" data-checks-count>3 de 4</div>
+              </div>
+              <div class="ui-checks__bar"><i data-checks-bar style="--k:0.75"></i></div>
+              <ul class="ui-checks__list">
+                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Cancha reservada</span></li>
+                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Cuotas retenidas en Nequi</span></li>
+                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Asistencia con código QR</span></li>
+                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Calificación Fair Play</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card--row card--open span-6">
+          <h3>Emparejamiento por nivel y zona</h3>
+          <p>Cruza localidad, nivel técnico e historial Fair Play antes de habilitar cupos.</p>
+          <div class="panel panel--flat">
+            <svg class="cv-flow-svg" viewBox="0 0 600 280" role="img" aria-label="Flujo de emparejamiento de Convoca: perfil verificado bajo Ley 1581 pasa por filtros de nivel técnico, zona en Bogotá y Fair Play hasta confirmar cupo.">
+              <rect x="0" y="0" width="600" height="280" fill="#E6EDF3"/>
+              <path d="M135 140 H205" stroke="#2E6690" stroke-width="2.2" fill="none"/>
+              <path d="M305 140 C340 140 330 68 370 68" stroke="#2E6690" stroke-width="2.2" fill="none"/>
+              <path d="M305 140 H370" stroke="#2E6690" stroke-width="2.2" fill="none"/>
+              <path d="M305 140 C340 140 330 212 370 212" stroke="#2E6690" stroke-width="2.2" fill="none"/>
+              <path d="M476 68 C502 68 498 140 512 140" stroke="#2E6690" stroke-width="2" fill="none"/>
+              <path d="M476 140 H512" stroke="#2E6690" stroke-width="2" fill="none"/>
+              <path d="M476 212 C502 212 498 140 512 140" stroke="#2E6690" stroke-width="2" fill="none"/>
+              <rect x="24" y="106" width="112" height="68" rx="12" fill="#FFFFFF" stroke="#B8C7D6" stroke-width="1.5"/>
+              <text x="80" y="135" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" font-weight="600" fill="#141C24">Perfil KYC</text>
+              <text x="80" y="156" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" fill="#4B5E70">Ley 1581</text>
+              <rect x="204" y="100" width="102" height="80" rx="16" fill="#163A5C"/>
+              <text x="255" y="137" text-anchor="middle" font-family="Manrope, sans-serif" font-size="15" font-weight="600" fill="#F4F6F8">Convoca</text>
+              <text x="255" y="158" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11.5" fill="#C4D3E0">Matching</text>
+              <rect x="370" y="42" width="106" height="52" rx="10" fill="#FFFFFF" stroke="#B8C7D6" stroke-width="1.5"/>
+              <text x="423" y="65" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13.5" font-weight="600" fill="#141C24">Nivel</text>
+              <text x="423" y="83" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11.5" fill="#4B5E70">Suave · Medio</text>
+              <rect x="370" y="114" width="106" height="52" rx="10" fill="#FFFFFF" stroke="#B8C7D6" stroke-width="1.5"/>
+              <text x="423" y="137" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13.5" font-weight="600" fill="#141C24">Zona GPS</text>
+              <text x="423" y="155" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11.5" fill="#4B5E70">Solo al buscar</text>
+              <rect x="370" y="186" width="106" height="52" rx="10" fill="#FFFFFF" stroke="#B8C7D6" stroke-width="1.5"/>
+              <text x="423" y="209" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13.5" font-weight="600" fill="#141C24">Fair Play</text>
+              <text x="423" y="227" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11.5" fill="#4B5E70">Escala 1 a 5</text>
+              <rect x="512" y="110" width="68" height="60" rx="12" fill="#E8F6EE" stroke="#145E3A" stroke-width="1.5"/>
+              <text x="546" y="137" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13.5" font-weight="600" fill="#145E3A">Cupo</text>
+              <text x="546" y="155" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11.5" fill="#145E3A">Activo</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 5: STATEMENT MOMENT (Dealt: letters-assemble) -->
+  <section class="section" id="manifiesto" data-moment="letters-assemble" aria-labelledby="manifiesto-h">
+    <div class="wrap">
+      <h2 class="mo-la__type" id="manifiesto-h">Juega con equipo completo</h2>
+      <p class="mo-la__sub">Convoca facilita partidos amateur en canchas participantes de Teusaquillo, Chapinero, Engativá, Suba y Fontibón mediante verificación previa, pagos retenidos y reputación Fair Play. Piloto inicial exclusivo para Bogotá D.C.; no cubre torneos federados ni reservas fuera de complejos aliados.</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 6: PRICING (Precios y planes de Convoca) -->
+  <section class="section" id="planes" aria-labelledby="planes-h">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div>
+          <h2 id="planes-h">Precios del piloto en Bogotá</h2>
+          <p>Registro gratuito con historial Fair Play y derechos Ley 1581 incluidos en ambas opciones.</p>
+        </div>
+        <a class="link" href="#preguntas">Ver preguntas frecuentes</a>
+      </div>
+      <div class="grid">
+        <article class="card card--plan span-6">
+          <div class="plan__head">
+            <h3>Plan Jugador</h3>
+            <p class="t-small muted">Para quienes buscan cupo cada semana</p>
+          </div>
+          <p class="price">$1.500 <span>/ cupo asegurado</span></p>
+          <p class="t-small muted">Registro gratuito · Pagas solo al confirmar</p>
+          <a class="btn btn--secondary btn--wide" href="app.html?s=explore">Explorar partidos en móvil</a>
+          <ul class="plan__list">
+            <li>Acceso gratuito a convocatorias en Bogotá</li>
+            <li>Cuota de cancha retenida y reembolsable sin quórum</li>
+            <li>Geolocalización limitada al momento de búsqueda</li>
+          </ul>
+          <div class="cv-plan-vis panel panel--flat">
+            <svg class="cv-flow-svg" viewBox="0 0 540 220" role="img" aria-label="Desglose visual de retención de cuota para el Plan Jugador: $16.000 de cancha más $1.500 de comisión fija Convoca, total $17.500 reembolsables sin quórum">
+              <rect width="540" height="220" fill="#E8EEF4"/>
+              <rect x="20" y="18" width="500" height="184" rx="12" fill="#FFFFFF" stroke="#CFDCE7" stroke-width="1.5"/>
+              <text x="40" y="50" font-family="Manrope, sans-serif" font-size="14" font-weight="600" fill="#163A5C">RESUMEN DE RETENCIÓN · NEQUI / DAVIPLATA</text>
+              <line x1="40" y1="64" x2="500" y2="64" stroke="#E6EDF3" stroke-width="1.5"/>
+              <text x="40" y="94" font-family="Manrope, sans-serif" font-size="15" fill="#141C24">Cuota cancha sintética (ejemplo)</text>
+              <text x="500" y="94" text-anchor="end" font-family="Manrope, sans-serif" font-size="15" font-weight="600" fill="#141C24">$16.000 COP</text>
+              <text x="40" y="126" font-family="Manrope, sans-serif" font-size="15" fill="#141C24">Comisión fija Convoca por cupo</text>
+              <text x="500" y="126" text-anchor="end" font-family="Manrope, sans-serif" font-size="15" font-weight="600" fill="#163A5C">$1.500 COP</text>
+              <rect x="40" y="144" width="460" height="42" rx="8" fill="#E8F6EE"/>
+              <text x="56" y="170" font-family="Manrope, sans-serif" font-size="14.5" font-weight="600" fill="#145E3A">Total retenido · Reembolso sin quórum</text>
+              <text x="486" y="170" text-anchor="end" font-family="Manrope, sans-serif" font-size="15.5" font-weight="700" fill="#145E3A">$17.500</text>
+            </svg>
+          </div>
+        </article>
+
+        <article class="card card--plan is-featured span-6">
+          <div class="plan__head">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <h3>Plan Organizador Pro</h3>
+              <span class="badge">Mensual</span>
+            </div>
+            <p class="t-small muted">Para capitanes que organizan partidos semanales</p>
+          </div>
+          <p class="price">$19.900 <span>/ mes</span></p>
+          <p class="t-small muted">Suscripción mensual cancelable sin penalidad</p>
+          <a class="btn btn--primary btn--wide" href="app.html?s=create">Crear convocatoria en móvil</a>
+          <ul class="plan__list">
+            <li>Creación ilimitada de convocatorias en Bogotá</li>
+            <li>Recaudo consolidado vía Nequi y Daviplata</li>
+            <li>Filtros por nivel técnico, Fair Play y alertas</li>
+          </ul>
+          <div class="cv-plan-vis panel panel--flat">
+            <svg class="cv-flow-svg" viewBox="0 0 540 220" role="img" aria-label="Panel visual del Plan Organizador Pro: recaudo grupal de 9 sobre 10 cupos confirmados con pagos verificados y alertas de reemplazo">
+              <rect width="540" height="220" fill="#E8EEF4"/>
+              <rect x="20" y="18" width="500" height="184" rx="12" fill="#163A5C"/>
+              <text x="40" y="50" font-family="Manrope, sans-serif" font-size="14" font-weight="600" fill="#C4D3E0">TABLERO DE RECAUDO · ORGANIZADOR PRO</text>
+              <text x="40" y="88" font-family="Manrope, sans-serif" font-size="22" font-weight="600" fill="#F4F6F8">9 de 10 cupos recaudados</text>
+              <text x="500" y="88" text-anchor="end" font-family="Manrope, sans-serif" font-size="15" font-weight="600" fill="#9FD3B8">$144.000</text>
+              <rect x="40" y="106" width="460" height="14" rx="7" fill="#2A5074"/>
+              <rect x="40" y="106" width="414" height="14" rx="7" fill="#9FD3B8"/>
+              <rect x="40" y="138" width="220" height="44" rx="8" fill="#22496D"/>
+              <text x="56" y="165" font-family="Manrope, sans-serif" font-size="14" font-weight="600" fill="#F4F6F8">Alerta enviada: 1 cupo</text>
+              <rect x="276" y="138" width="224" height="44" rx="8" fill="#22496D"/>
+              <text x="292" y="165" font-family="Manrope, sans-serif" font-size="14" font-weight="600" fill="#F4F6F8">Partidos mes: Ilimitados</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 7: FAQ -->
+  <section class="section" id="preguntas" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-5">
+          <div class="section-head">
+            <h2 id="faq-h">Preguntas frecuentes</h2>
+            <p>Alcance del piloto en Bogotá, cancelaciones y protección de datos personales.</p>
+          </div>
+          <div class="cv-faq-vis panel panel--flat">
+            <svg class="cv-flow-svg" viewBox="0 0 500 400" role="img" aria-label="Resumen visual de reglas del piloto Convoca en Bogotá: cobertura en 6 localidades, reembolso automático hasta 4 horas antes, GPS limitado a búsqueda y derechos ARCO Ley 1581">
+              <rect width="500" height="400" fill="#E8EEF4"/>
+              <rect x="20" y="20" width="460" height="360" rx="14" fill="#FFFFFF" stroke="#CFDCE7" stroke-width="1.5"/>
+              <rect x="20" y="20" width="460" height="62" rx="14" fill="#163A5C"/>
+              <rect x="20" y="64" width="460" height="18" fill="#163A5C"/>
+              <text x="42" y="58" font-family="Manrope, sans-serif" font-size="16" font-weight="600" fill="#F4F6F8">Reglas activas del piloto · Bogotá D.C.</text>
+              <rect x="40" y="102" width="420" height="60" rx="10" fill="#F4F6F8" stroke="#DDE5EE"/>
+              <circle cx="66" cy="132" r="14" fill="#E8F6EE"/>
+              <path d="M60 132 L64 136 L73 127" stroke="#145E3A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <text x="92" y="127" font-family="Manrope, sans-serif" font-size="14.5" font-weight="600" fill="#141C24">Cobertura inicial en 6 localidades</text>
+              <text x="92" y="147" font-family="Manrope, sans-serif" font-size="13" fill="#4B5E70">Teusaquillo, Chapinero, Suba, Engativá, Fontibón, Usaquén</text>
+              <rect x="40" y="176" width="420" height="60" rx="10" fill="#F4F6F8" stroke="#DDE5EE"/>
+              <circle cx="66" cy="206" r="14" fill="#E8F6EE"/>
+              <path d="M60 206 L64 210 L73 201" stroke="#145E3A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <text x="92" y="201" font-family="Manrope, sans-serif" font-size="14.5" font-weight="600" fill="#141C24">Reembolso automático en ventana 4 h</text>
+              <text x="92" y="221" font-family="Manrope, sans-serif" font-size="13" fill="#4B5E70">Sin quórum mínimo, el dinero retenido regresa al usuario</text>
+              <rect x="40" y="250" width="420" height="60" rx="10" fill="#F4F6F8" stroke="#DDE5EE"/>
+              <circle cx="66" cy="280" r="14" fill="#E8F6EE"/>
+              <path d="M60 280 L64 284 L73 275" stroke="#145E3A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <text x="92" y="275" font-family="Manrope, sans-serif" font-size="14.5" font-weight="600" fill="#141C24">Privacidad Ley 1581 de 2012 y GPS puntual</text>
+              <text x="92" y="295" font-family="Manrope, sans-serif" font-size="13" fill="#4B5E70">Celular oculto en listas públicas y derechos ARCO activos</text>
+              <rect x="40" y="324" width="420" height="38" rx="8" fill="#E8F0F7"/>
+              <text x="250" y="348" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13.5" font-weight="600" fill="#163A5C">Jugadores nuevos: 3 partidos iniciales con nivel por verificar</text>
+            </svg>
+          </div>
+          <a class="link" href="privacy.html">Leer política de datos</a>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item">
+            <h3>¿Convoca garantiza siempre un partido disponible?</h3>
+            <p>No en fase piloto. La disponibilidad depende de las convocatorias activas en cada horario y localidad de Bogotá.</p>
+          </div>
+          <div class="faq__item">
+            <h3>¿Qué ocurre si el partido no completa quórum?</h3>
+            <p>El monto retenido se libera automáticamente al medio de pago registrado si no se alcanza el mínimo o cancelas 4 horas antes.</p>
+          </div>
+          <div class="faq__item">
+            <h3>¿La aplicación rastrea mi ubicación todo el día?</h3>
+            <p>No. El GPS se solicita únicamente mientras buscas partidos cercanos y puedes elegir tu localidad de forma manual.</p>
+          </div>
+          <div class="faq__item">
+            <h3>¿Cómo protege Convoca mis datos personales?</h3>
+            <p>Teléfonos y documentos quedan ocultos en listas públicas. Todo tratamiento requiere consentimiento previo conforme a la Ley 1581 de 2012.</p>
+          </div>
+          <div class="faq__item">
+            <h3>¿Cómo se evita excluir a jugadores nuevos sin nota?</h3>
+            <p>Cada cuenta nueva inicia con etiqueta provisional de nivel por verificar para jugar encuentros suaves durante sus primeros tres partidos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- SCREEN 8: FOOTER.CLOSING (Dealt: close-word + footer-dark) -->
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h">Prototipo Convoca en Bogotá</h2>
+          <p class="t-lead">Recorre convocatorias y filtros sin tarjeta ni descarga.</p>
+        </div>
+        <a class="btn btn--primary" href="#prototipo">Probar el prototipo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Convoca</p>
+    </div>
+
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top">
+            <svg class="cv-mark" viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="30" fill="#F4F6F8"/>
+              <path d="M32 13 C42.5 19.5 47 29.5 44.5 39.5 C42.2 47.5 21.8 47.5 19.5 39.5 C17 29.5 21.5 19.5 32 13 Z" fill="none" stroke="#163A5C" stroke-width="3.8" stroke-linejoin="round"/>
+              <polygon points="32,26 37.5,30 35.4,36.5 28.6,36.5 26.5,30" fill="#163A5C"/>
+            </svg>
+            Convoca
+          </a>
+          <p class="footer__lede">Partidos de fútbol amateur verificados en Bogotá.</p>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Prototipo</h3>
+          <ul>
+            <li><a href="#prototipo">Ventana interactiva</a></li>
+            <li><a href="app.html">Vista móvil 390 px</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Funciones</h3>
+          <ul>
+            <li><a href="#funciones">Alertas de cupos</a></li>
+            <li><a href="#funciones">Privacidad KYC</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Precios</h3>
+          <ul>
+            <li><a href="#planes">Plan Jugador</a></li>
+            <li><a href="#planes">Organizador Pro</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Preguntas</h3>
+          <ul>
+            <li><a href="#preguntas">Preguntas frecuentes</a></li>
+            <li><a href="privacy.html">Política Ley 1581</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__legal">
+        <span>&copy; 2026 Convoca &nbsp; <a href="privacy.html">Privacidad</a> &nbsp; <a href="terms.html">Términos</a></span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+
+<script>
+(() => {
+  /* Active section highlight in header nav */
+  const navLinks = [...document.querySelectorAll('.nav__links a.nav__link[href^="#"]')];
+  const trackedSections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window && trackedSections.length) {
+    const setActive = id => {
+      navLinks.forEach(a => {
+        const on = a.getAttribute('href') === '#' + id;
+        a.classList.toggle('is-current', on);
+        if (on) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    const io = new IntersectionObserver(entries => {
+      const visible = entries.filter(e => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActive(visible.target.id);
+    }, { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] });
+    trackedSections.forEach(s => io.observe(s));
+  }
+
+  const STAR_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.95 4 4.4.64-3.18 3.1.75 4.38L8 11.55 4.08 13.62l.75-4.38-3.18-3.1 4.4-.64L8 1.5z"/></svg>';
+
+  const MATCHES = [
+    { id: 'm1', ini: 'T5', tone: '1', venue: 'Teusaquillo 5', zone: 'Teusaquillo', time: 'Hoy 19:00', fmt: 'Fútbol 5', mod: 'Mixto', lvl: 'Medio', left: 2, price: 16000, fee: 1500, fp: '4.8',
+      roster: [['CM', 'Camilo M. (Org.)', 'Verificado KYC · 18 partidos', '4.9'], ['LV', 'Laura V.', 'Verificada KYC · 12 partidos', '4.8'], ['SR', 'Santiago R.', 'Verificado KYC · 9 partidos', '4.7']] },
+    { id: 'm2', ini: 'ES', tone: '5', venue: 'El Salitre Norte', zone: 'Engativá', time: 'Hoy 20:30', fmt: 'Fútbol 5', mod: 'Femenino', lvl: 'Suave', left: 1, price: 15000, fee: 1500, fp: '4.9',
+      roster: [['PA', 'Paula A. (Org.)', 'Verificada KYC · 21 partidos', '5.0'], ['DC', 'Daniela C.', 'Verificada KYC · 7 partidos', '4.8'], ['VT', 'Valeria T.', 'Jugadora nueva · Por verificar', 'Nuevo']] },
+    { id: 'm3', ini: '63', tone: '3', venue: 'La 63 Chapinero', zone: 'Chapinero', time: 'Mañ 18:30', fmt: 'Fútbol 8', mod: 'Masculino', lvl: 'Intenso', left: 2, price: 19000, fee: 1500, fp: '4.7',
+      roster: [['JG', 'Julián G. (Org.)', 'Verificado KYC · 25 partidos', '4.8'], ['AB', 'Andrés B.', 'Verificado KYC · 14 partidos', '4.7']] },
+    { id: 'm4', ini: 'LS', tone: '4', venue: 'Parque La Soledad', zone: 'Teusaquillo', time: 'Mañ 19:30', fmt: 'Fútbol 5', mod: 'Mixto', lvl: 'Suave', left: 3, price: 15000, fee: 1500, fp: '4.8',
+      roster: [['NS', 'Natalia S. (Org.)', 'Verificada KYC · 15 partidos', '4.9'], ['ME', 'Manuel E.', 'Verificado KYC · 8 partidos', '4.8']] },
+    { id: 'm5', ini: 'SP', tone: '2', venue: 'Suba Pinar F5', zone: 'Suba', time: 'Jue 20:00', fmt: 'Fútbol 5', mod: 'Masculino', lvl: 'Medio', left: 1, price: 17000, fee: 1500, fp: '4.6',
+      roster: [['KR', 'Kevin R. (Org.)', 'Verificado KYC · 10 partidos', '4.7'], ['OL', 'Óscar L.', 'Verificado KYC · 6 partidos', '4.6']] },
+    { id: 'm6', ini: 'MF', tone: '1', venue: 'Modelia Fontibón', zone: 'Fontibón', time: 'Vie 19:00', fmt: 'Fútbol 8', mod: 'Mixto', lvl: 'Medio', left: 2, price: 18000, fee: 1500, fp: '4.8',
+      roster: [['MC', 'María C. (Org.)', 'Verificada KYC · 19 partidos', '4.9'], ['JD', 'Juan D.', 'Verificado KYC · 13 partidos', '4.8']] },
+    { id: 'm7', ini: 'UQ', tone: '3', venue: 'Usaquén 127 F5', zone: 'Usaquén', time: 'Vie 20:00', fmt: 'Fútbol 5', mod: 'Femenino', lvl: 'Medio', left: 2, price: 17000, fee: 1500, fp: '4.9',
+      roster: [['CL', 'Camila L. (Org.)', 'Verificada KYC · 16 partidos', '4.9'], ['AM', 'Andrea M.', 'Verificada KYC · 9 partidos', '4.8']] },
+    { id: 'm8', ini: 'CA', tone: '4', venue: 'Campín Sintética', zone: 'Teusaquillo', time: 'Sáb 10:00', fmt: 'Fútbol 5', mod: 'Mixto', lvl: 'Suave', left: 1, price: 15000, fee: 1500, fp: '4.8',
+      roster: [['FR', 'Felipe R. (Org.)', 'Verificado KYC · 11 partidos', '4.8'], ['LG', 'Luisa G.', 'Verificada KYC · 6 partidos', '4.7']] },
+    { id: 'm9', ini: 'NO', tone: '5', venue: 'Norte 170 Arena', zone: 'Suba', time: 'Sáb 16:00', fmt: 'Fútbol 8', mod: 'Masculino', lvl: 'Intenso', left: 2, price: 20000, fee: 1500, fp: '4.7',
+      roster: [['DV', 'David V. (Org.)', 'Verificado KYC · 22 partidos', '4.8'], ['RP', 'Ricardo P.', 'Verificado KYC · 10 partidos', '4.7']] }
+  ];
+
+  const st = {
+    tab: 'matches', mod: 'Todos', lvl: 'Todos', selectedId: 'm1', pay: 'Nequi',
+    userName: 'Mateo Ríos', zone: 'Teusaquillo', userLvl: 'Medio', gps: 'Solo al buscar',
+    booking: { matchId: 'm1', code: 'CV-8492-BOG', method: 'Nequi', total: 17500 },
+    fpStars: 5, fpSent: false
+  };
+
+  const rowsEl = document.getElementById('protoMatchRows');
+  const openEl = document.getElementById('protoOpenPane');
+  const crumbEl = document.getElementById('crumbLabel');
+  const countEl = document.getElementById('sideCount');
+  const cop = n => '$' + Number(n).toLocaleString('es-CO');
+
+  function getFiltered() {
+    return MATCHES.filter(m => (st.mod === 'Todos' || m.mod === st.mod) && (st.lvl === 'Todos' || m.lvl === st.lvl));
+  }
+
+  function spotsText(left) {
+    if (left <= 0) return 'Completo';
+    return left === 1 ? '1 cupo' : left + ' cupos';
+  }
+
+  function spotsDetailText(left) {
+    if (left <= 0) return 'Cupos completos';
+    return left === 1 ? 'Falta 1 cupo' : 'Faltan ' + left + ' cupos';
+  }
+
+  function renderList() {
+    const items = getFiltered();
+    countEl.textContent = String(items.length);
+    if (!items.length) {
+      rowsEl.innerHTML = '<li class="ui-win__row" style="grid-template-columns:1fr;justify-items:center;color:#4b5e70;cursor:default">Sin partidos con ese filtro</li>';
+      return;
+    }
+    rowsEl.innerHTML = items.map(m => `
+      <li class="ui-win__row ${m.id === st.selectedId && st.tab === 'matches' ? 'is-selected' : ''}" data-mid="${m.id}" tabindex="0" role="button" aria-pressed="${m.id === st.selectedId && st.tab === 'matches'}">
+        <span class="ui-avatar" data-tone="${m.tone}">${m.ini}</span>
+        <span class="ui-win__who">${m.venue}</span>
+        <span class="ui-win__sub">${m.fmt} · ${m.mod} · ${m.lvl}</span>
+        <span class="ui-win__st ${m.left === 1 ? 'is-you' : m.left === 0 ? 'is-done' : ''}">${spotsText(m.left)}</span>
+        <span class="ui-win__age">${m.time}</span>
+      </li>
+    `).join('');
+    rowsEl.querySelectorAll('[data-mid]').forEach(li => {
+      const select = () => {
+        st.selectedId = li.dataset.mid;
+        st.tab = 'matches';
+        syncTabs();
+        renderList();
+        renderOpen();
+      };
+      li.addEventListener('click', select);
+      li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); } });
+    });
+  }
+
+  function syncTabs() {
+    const labels = { matches: 'Partidos', register: 'Registro', create: 'Convocar', confirm: 'Reserva', support: 'Soporte' };
+    crumbEl.textContent = labels[st.tab] || 'Partidos';
+    document.querySelectorAll('[data-p-tab]').forEach(b => {
+      const on = b.dataset.pTab === st.tab;
+      b.classList.toggle('is-on', on);
+      if (b.getAttribute('role') === 'tab') b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  function renderOpen() {
+    if (st.tab === 'matches') {
+      const items = getFiltered();
+      const m = items.find(x => x.id === st.selectedId) || items[0] || MATCHES[0];
+      if (m) st.selectedId = m.id;
+      const isFull = m.left <= 0;
+      const badgeCls = isFull ? 'cv-badge--done' : m.left === 1 ? 'cv-badge--warn' : '';
+      openEl.innerHTML = `
+        <div class="cv-mobile-picker">
+          <div class="cv-mobile-picker__pills" role="group" aria-label="Filtrar modalidad en móvil">
+            ${['Todos', 'Mixto', 'Femenino', 'Masculino'].map(mod => `<button type="button" class="cv-tab-item ${st.mod === mod ? 'is-on' : ''}" data-m-mod="${mod}">${mod}</button>`).join('')}
+          </div>
+          <div class="cv-f">
+            <label for="pMobileMatch">Cambiar partido (${items.length} disponibles)</label>
+            <select id="pMobileMatch">
+              ${items.map(x => `<option value="${x.id}" ${x.id === m.id ? 'selected' : ''}>${x.venue} · ${x.time} (${spotsText(x.left)})</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="cv-open__head">
+          <div>
+            <p class="cv-open__title">${m.venue} · ${m.zone}</p>
+            <p class="cv-open__sub">${m.time} · ${m.fmt} · ${m.mod} · Nivel ${m.lvl}</p>
+          </div>
+          <span class="cv-badge ${badgeCls}">${spotsDetailText(m.left)}</span>
+        </div>
+        <div class="cv-tags">
+          <span class="cv-badge cv-badge--ok">Fair Play ${m.fp}</span>
+          <span class="cv-badge">Identidad verificada</span>
+          <span class="cv-badge">Celular oculto</span>
+        </div>
+        <ul class="cv-roster">
+          ${m.roster.map(r => `<li><div class="cv-roster__who"><span class="cv-av">${r[0]}</span><div><strong>${r[1]}</strong><div class="cv-meta">${r[2]}</div></div></div><span class="cv-fp-pill">${r[3]}${r[3] !== 'Nuevo' ? '<svg width="12" height="12" viewBox="0 0 16 16" fill="#163a5c" aria-hidden="true"><path d="M8 1.5l1.95 4 4.4.64-3.18 3.1.75 4.38L8 11.55 4.08 13.62l.75-4.38-3.18-3.1 4.4-.64L8 1.5z"/></svg>' : ''}</span></li>`).join('')}
+        </ul>
+        <div class="cv-checkout">
+          <div><strong class="cv-num">Total a retener: ${cop(m.price + m.fee)} COP</strong><div class="cv-meta">Cancha ${cop(m.price)} + gestión ${cop(m.fee)} · Cancelación sin cobro hasta 4 h antes</div></div>
+          <div class="cv-pay-row">
+            <div class="cv-f" style="min-width:165px">
+              <label for="pPaySelect">Medio de pago simulado</label>
+              <select id="pPaySelect" ${isFull ? 'disabled' : ''}>
+                ${['Nequi', 'Daviplata', 'PSE'].map(p => `<option value="${p}" ${st.pay === p ? 'selected' : ''}>${p}</option>`).join('')}
+              </select>
+            </div>
+            <button type="button" class="btn btn--primary" id="pBookBtn" ${isFull ? 'disabled' : ''}>${isFull ? 'Cupos completos' : 'Confirmar cupo'}</button>
+          </div>
+        </div>
+      `;
+      const mobSel = document.getElementById('pMobileMatch');
+      if (mobSel) mobSel.addEventListener('change', e => { st.selectedId = e.target.value; renderList(); renderOpen(); });
+      openEl.querySelectorAll('[data-m-mod]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          st.mod = btn.dataset.mMod;
+          document.querySelectorAll('[data-p-mod]').forEach(x => {
+            const on = x.dataset.pMod === st.mod;
+            x.classList.toggle('is-on', on);
+            x.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          renderList();
+          renderOpen();
+        });
+      });
+      document.getElementById('pPaySelect').addEventListener('change', e => { st.pay = e.target.value; });
+      document.getElementById('pBookBtn').addEventListener('click', () => {
+        if (m.left <= 0) return;
+        m.left -= 1;
+        st.booking = { matchId: m.id, code: 'CV-' + Math.floor(1000 + Math.random() * 9000) + '-BOG', method: st.pay, total: m.price + m.fee };
+        st.tab = 'confirm';
+        syncTabs();
+        renderList();
+        renderOpen();
+      });
+    } else if (st.tab === 'register') {
+      const zones = ['Teusaquillo', 'Chapinero', 'Suba', 'Engativá', 'Fontibón', 'Usaquén'];
+      const lvls = ['Suave', 'Medio', 'Intenso'];
+      openEl.innerHTML = `
+        <div class="cv-open__head">
+          <div><p class="cv-open__title">Registro y privacidad (Ley 1581)</p><p class="cv-open__sub">Inicias con etiqueta «Nivel por verificar» durante tus primeros 3 partidos.</p></div>
+        </div>
+        <div class="cv-form">
+          <div class="cv-form-2">
+            <div class="cv-f"><label for="pName">Nombre visible</label><input id="pName" type="text" value="${st.userName}"></div>
+            <div class="cv-f"><label for="pZone">Localidad en Bogotá</label><select id="pZone">${zones.map(z => `<option ${st.zone === z ? 'selected' : ''}>${z}</option>`).join('')}</select></div>
+          </div>
+          <div class="cv-form-2">
+            <div class="cv-f"><label for="pLvl">Nivel autodeclarado</label><select id="pLvl">${lvls.map(l => `<option ${st.userLvl === l ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+            <div class="cv-f"><label for="pGps">Permiso de ubicación</label><select id="pGps"><option value="Solo al buscar" ${st.gps === 'Solo al buscar' ? 'selected' : ''}>Solo al buscar partido</option><option value="Manual" ${st.gps === 'Manual' ? 'selected' : ''}>Desactivada (manual)</option></select></div>
+          </div>
+          <label class="cv-chk"><input type="checkbox" id="pLey" checked><span>Autorizo el tratamiento previo e informado de mis datos deportivos conforme a la Ley 1581 de 2012. Teléfono y documento ocultos en listas públicas.</span></label>
+          <div id="pRegMsg" aria-live="polite"></div>
+          <div class="cv-pay-row">
+            <button type="button" class="btn btn--primary" id="pRegSave">Guardar perfil</button>
+            <button type="button" class="btn btn--secondary" id="pGoList">Ver partidos</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('pRegSave').addEventListener('click', () => {
+        const n = document.getElementById('pName').value.trim();
+        const ok = document.getElementById('pLey').checked;
+        const msg = document.getElementById('pRegMsg');
+        if (!n || !ok) { msg.innerHTML = '<div class="cv-status cv-status--err">Escribe tu nombre y marca la autorización Ley 1581 de 2012.</div>'; return; }
+        st.userName = n;
+        st.zone = document.getElementById('pZone').value;
+        st.userLvl = document.getElementById('pLvl').value;
+        st.gps = document.getElementById('pGps').value;
+        document.getElementById('appUserChip').textContent = n.split(' ')[0] + ' · KYC';
+        msg.innerHTML = '<div class="cv-status">Perfil guardado como Jugador nuevo · Nivel por verificar. Ubicación: ' + st.gps + '.</div>';
+      });
+      document.getElementById('pGoList').addEventListener('click', () => { st.tab = 'matches'; syncTabs(); renderList(); renderOpen(); });
+    } else if (st.tab === 'create') {
+      openEl.innerHTML = `
+        <div class="cv-open__head">
+          <div><p class="cv-open__title">Publicar convocatoria (Organizador)</p><p class="cv-open__sub">Agrega un partido en vivo a la lista con recaudo consolidado.</p></div>
+          <span class="cv-badge">Organizador Pro</span>
+        </div>
+        <div class="cv-form">
+          <div class="cv-form-2">
+            <div class="cv-f"><label for="cVenue">Cancha en Bogotá</label><input id="cVenue" type="text" value="Cancha El Campín 5"></div>
+            <div class="cv-f"><label for="cTime">Horario</label><input id="cTime" type="text" value="Mañ 20:00"></div>
+          </div>
+          <div class="cv-form-2">
+            <div class="cv-f"><label for="cMod">Modalidad</label><select id="cMod"><option>Mixto</option><option>Masculino</option><option>Femenino</option></select></div>
+            <div class="cv-f"><label for="cLvl">Nivel</label><select id="cLvl"><option>Suave</option><option selected>Medio</option><option>Intenso</option></select></div>
+          </div>
+          <div class="cv-form-2">
+            <div class="cv-f"><label for="cLeft">Cupos faltantes</label><input id="cLeft" type="number" min="1" max="10" value="2"></div>
+            <div class="cv-f"><label for="cPrice">Cuota cancha (COP)</label><input id="cPrice" type="number" step="1000" min="10000" value="18000"></div>
+          </div>
+          <div id="cMsg" aria-live="polite"></div>
+          <button type="button" class="btn btn--primary" id="pCreateBtn">Publicar partido</button>
+        </div>
+      `;
+      document.getElementById('pCreateBtn').addEventListener('click', () => {
+        const v = document.getElementById('cVenue').value.trim();
+        const cMsg = document.getElementById('cMsg');
+        if (!v) { cMsg.innerHTML = '<div class="cv-status cv-status--err">Indica el nombre de la cancha antes de publicar.</div>'; return; }
+        const id = 'm' + (MATCHES.length + 1);
+        MATCHES.unshift({
+          id, ini: 'NV', tone: '2', venue: v, zone: st.zone || 'Bogotá', time: document.getElementById('cTime').value.trim() || 'Mañ 20:00',
+          fmt: 'Fútbol 5', mod: document.getElementById('cMod').value, lvl: document.getElementById('cLvl').value,
+          left: Math.max(1, Number(document.getElementById('cLeft').value) || 2), price: Math.max(10000, Number(document.getElementById('cPrice').value) || 18000),
+          fee: 1500, fp: 'Nuevo', roster: [[st.userName.slice(0,2).toUpperCase(), st.userName + ' (Org.)', 'Verificado KYC', 'Nuevo']]
+        });
+        st.selectedId = id;
+        renderList();
+        cMsg.innerHTML = '<div class="cv-status">Convocatoria publicada en la lista de Bogotá.</div>';
+      });
+    } else if (st.tab === 'confirm') {
+      const m = MATCHES.find(x => x.id === st.booking.matchId) || MATCHES[0];
+      openEl.innerHTML = `
+        <div class="cv-status" role="status">Reserva confirmada · Pago retenido vía ${st.booking.method} (${cop(st.booking.total)} COP).</div>
+        <div class="cv-open__head">
+          <div><p class="cv-open__title">${m.venue} · ${m.zone}</p><p class="cv-open__sub">${m.time} · Código: <strong class="mono">${st.booking.code}</strong> · Jugador: ${st.userName}</p></div>
+          <span class="cv-badge cv-badge--ok">QR Activo</span>
+        </div>
+        <p class="cv-meta" style="margin:0">Si cancelas con 4 horas de anticipación o el partido no cumple quórum, el monto retenido se libera automáticamente.</p>
+        <div class="cv-checkout">
+          <strong>Evaluación post-partido (Fair Play)</strong>
+          <div class="cv-pay-row">
+            <div class="cv-pay-group" role="group" aria-label="Puntaje Fair Play">
+              ${[1,2,3,4,5].map(n => `<button type="button" class="cv-star-btn ${n <= st.fpStars ? 'is-on' : ''}" aria-label="${n} ${n === 1 ? 'estrella' : 'estrellas'}" aria-pressed="${n <= st.fpStars}" data-fp="${n}">${n}${STAR_SVG}</button>`).join('')}
+            </div>
+            <button type="button" class="btn btn--primary" id="pFpBtn">Registrar Fair Play</button>
+          </div>
+          <div id="pFpMsg" aria-live="polite">${st.fpSent ? '<div class="cv-status">Calificación de ' + st.fpStars + ' estrellas guardada en reputación.</div>' : ''}</div>
+        </div>
+      `;
+      openEl.querySelectorAll('[data-fp]').forEach(b => b.addEventListener('click', () => { st.fpStars = Number(b.dataset.fp); st.fpSent = false; renderOpen(); }));
+      document.getElementById('pFpBtn').addEventListener('click', () => { st.fpSent = true; renderOpen(); });
+    } else {
+      openEl.innerHTML = `
+        <div class="cv-open__head">
+          <div><p class="cv-open__title">Soporte y derechos ARCO</p><p class="cv-open__sub">Atención al jugador y control de datos bajo Ley 1581 de 2012.</p></div>
+        </div>
+        <div class="cv-form">
+          <div class="cv-f"><label for="sTopic">Tipo de solicitud</label><select id="sTopic"><option>Reembolso por cancelación de partido</option><option>Reporte de conducta Fair Play</option><option>Consulta o supresión de datos (Ley 1581)</option></select></div>
+          <div class="cv-f"><label for="sTxt">Descripción breve</label><input id="sTxt" type="text" placeholder="Escribe el detalle de tu solicitud"></div>
+          <div id="sMsg" aria-live="polite"></div>
+          <div class="cv-pay-row">
+            <button type="button" class="btn btn--primary" id="pSupBtn">Registrar solicitud</button>
+            <a class="link" href="privacy.html">Política Ley 1581</a>
+          </div>
+        </div>
+      `;
+      document.getElementById('pSupBtn').addEventListener('click', () => {
+        const txt = document.getElementById('sTxt').value.trim();
+        const sMsg = document.getElementById('sMsg');
+        if (!txt) {
+          sMsg.innerHTML = '<div class="cv-status cv-status--err">Escribe una descripción breve para generar tu radicado.</div>';
+          document.getElementById('sTxt').focus();
+          return;
+        }
+        sMsg.innerHTML = '<div class="cv-status">Solicitud registrada con radicado #CV-2026-104 (entorno prototipo).</div>';
+        document.getElementById('sTxt').value = '';
+      });
+    }
+  }
+
+  document.querySelectorAll('[data-p-tab]').forEach(b => b.addEventListener('click', () => {
+    st.tab = b.dataset.pTab;
+    syncTabs();
+    renderList();
+    renderOpen();
+  }));
+  document.querySelectorAll('[data-p-mod]').forEach(b => b.addEventListener('click', () => {
+    st.mod = b.dataset.pMod;
+    document.querySelectorAll('[data-p-mod]').forEach(x => {
+      const on = x === b;
+      x.classList.toggle('is-on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderList();
+    if (st.tab === 'matches') renderOpen();
+  }));
+  document.querySelectorAll('[data-p-lvl]').forEach(b => b.addEventListener('click', () => {
+    st.lvl = st.lvl === b.dataset.pLvl ? 'Todos' : b.dataset.pLvl;
+    document.querySelectorAll('[data-p-lvl]').forEach(x => {
+      const on = x.dataset.pLvl === st.lvl;
+      x.classList.toggle('is-on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderList();
+    if (st.tab === 'matches') renderOpen();
+  }));
+
+  syncTabs();
+  renderList();
+  renderOpen();
+})();
+</script>
+</body>
+</html>

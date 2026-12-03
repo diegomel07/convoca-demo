@@ -1,0 +1,22 @@
+.DS_Store
+.agents/
+.impeccable/
+.taste-skill/
+skills-lock.json
+README_Publicacion.md
+
+# Unused kit demos & media (not referenced by index.html / app.html)
+assets/photos/
+assets/objects/
+assets/scenes/
+assets/effects/
+assets/diagrams/
+assets/backgrounds/
+assets/components/
+assets/starter.html
+assets/icons/demo/
+assets/icons/demo.html
+assets/layout/img/
+assets/moments/_demo/
+assets/motion/demo.html
+assets/motion/_hover-test.html
