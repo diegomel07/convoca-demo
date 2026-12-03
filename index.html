@@ -229,7 +229,7 @@ footer.closing { height: auto; min-height: 0; padding-block: clamp(72px, 7vw, 10
 .cv-chk input { width: 17px; height: 17px; margin-top: 2px; accent-color: #163a5c; flex-shrink: 0; }
 .cv-status { padding: 10px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 500; background: #e8f6ee; color: #145e3a; }
 .cv-status--err { background: #fef2f2; color: #9c1a1a; }
-.cv-mobile-tabs { display: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--u-line); background: #f4f6f8; }
+.cv-mobile-tabs { display: none; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; padding: 8px 10px; border-bottom: 1px solid var(--u-line); background: #f4f6f8; }
 .cv-mobile-tabs .cv-tab-item { min-width: 0; padding: 4px 4px; }
 .cv-mobile-picker { display: none; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid #e4eaf0; min-width: 0; }
 .cv-mobile-picker__pills { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -497,7 +497,9 @@ footer.closing { height: auto; min-height: 0; padding-block: clamp(72px, 7vw, 10
               <button type="button" class="cv-tab-item" aria-pressed="false" data-p-mod="Mixto">Mixto</button>
               <button type="button" class="cv-tab-item" aria-pressed="false" data-p-mod="Femenino">Femenino</button>
               <button type="button" class="cv-tab-item" aria-pressed="false" data-p-mod="Masculino">Masculino</button>
-              <button type="button" class="cv-tab-item" aria-pressed="false" data-p-lvl="Medio">Nivel medio</button>
+              <button type="button" class="cv-tab-item" aria-pressed="false" data-p-lvl="Suave">Suave</button>
+              <button type="button" class="cv-tab-item" aria-pressed="false" data-p-lvl="Medio">Medio</button>
+              <button type="button" class="cv-tab-item" aria-pressed="false" data-p-lvl="Intenso">Intenso</button>
             </div>
             <div class="ui-win__body">
               <div class="ui-win__side" role="tablist" aria-label="Módulos del prototipo">
@@ -521,6 +523,7 @@ footer.closing { height: auto; min-height: 0; padding-block: clamp(72px, 7vw, 10
             <button type="button" class="cv-tab-item is-on" role="tab" aria-selected="true" data-p-tab="matches">Partido</button>
             <button type="button" class="cv-tab-item" role="tab" aria-selected="false" data-p-tab="register">Registro</button>
             <button type="button" class="cv-tab-item" role="tab" aria-selected="false" data-p-tab="create">Convocar</button>
+            <button type="button" class="cv-tab-item" role="tab" aria-selected="false" data-p-tab="confirm">Reserva</button>
             <button type="button" class="cv-tab-item" role="tab" aria-selected="false" data-p-tab="support">Soporte</button>
           </div>
           <div class="cv-open ui ui-panel" id="protoOpenPane"></div>
@@ -650,7 +653,7 @@ footer.closing { height: auto; min-height: 0; padding-block: clamp(72px, 7vw, 10
   <section class="section" id="manifiesto" data-moment="letters-assemble" aria-labelledby="manifiesto-h">
     <div class="wrap">
       <h2 class="mo-la__type" id="manifiesto-h">Juega con equipo completo</h2>
-      <p class="mo-la__sub">Convoca facilita partidos amateur en canchas participantes de Teusaquillo, Chapinero, Engativá, Suba y Fontibón mediante verificación previa, pagos retenidos y reputación Fair Play. Piloto inicial exclusivo para Bogotá D.C.; no cubre torneos federados ni reservas fuera de complejos aliados.</p>
+      <p class="mo-la__sub">Convoca facilita partidos amateur en canchas participantes de Teusaquillo, Chapinero, Engativá, Suba, Fontibón y Usaquén mediante verificación previa, pagos retenidos y reputación Fair Play. Piloto inicial exclusivo para Bogotá D.C.; no cubre torneos federados ni reservas fuera de complejos aliados.</p>
     </div>
   </section>
 
@@ -910,8 +913,9 @@ footer.closing { height: auto; min-height: 0; padding-block: clamp(72px, 7vw, 10
 
   const st = {
     tab: 'matches', mod: 'Todos', lvl: 'Todos', selectedId: 'm1', pay: 'Nequi',
-    userName: 'Mateo Ríos', zone: 'Teusaquillo', userLvl: 'Medio', gps: 'Solo al buscar',
-    booking: { matchId: 'm1', code: 'CV-8492-BOG', method: 'Nequi', total: 17500 },
+    userName: 'Mateo Ríos', zone: 'Teusaquillo', userLvl: 'Suave', gps: 'Solo al buscar',
+    booking: { matchId: 'm1', code: 'CV-8492-BOG', method: 'Nequi', total: 17500, active: true },
+    cancelMsg: '',
     fpStars: 5, fpSent: false
   };
 
@@ -977,8 +981,24 @@ footer.closing { height: auto; min-height: 0; padding-block: clamp(72px, 7vw, 10
   function renderOpen() {
     if (st.tab === 'matches') {
       const items = getFiltered();
-      const m = items.find(x => x.id === st.selectedId) || items[0] || MATCHES[0];
-      if (m) st.selectedId = m.id;
+      if (!items.length) {
+        openEl.innerHTML = `
+          <div class="cv-open__head">
+            <div><p class="cv-open__title">Sin convocatorias para este filtro</p><p class="cv-open__sub">No hay partidos con la combinación actual (${st.mod} · Nivel ${st.lvl}).</p></div>
+          </div>
+          <p class="cv-meta" style="margin:0">Prueba cambiar modalidad o nivel, o restablece todos los filtros para ver los ${MATCHES.length} partidos activos en Bogotá.</p>
+          <div><button type="button" class="btn btn--secondary" id="pResetFilters">Restablecer filtros</button></div>
+        `;
+        document.getElementById('pResetFilters').addEventListener('click', () => {
+          st.mod = 'Todos'; st.lvl = 'Todos';
+          document.querySelectorAll('[data-p-mod]').forEach(x => { const on = x.dataset.pMod === 'Todos'; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+          document.querySelectorAll('[data-p-lvl]').forEach(x => { x.classList.remove('is-on'); x.setAttribute('aria-pressed', 'false'); });
+          renderList(); renderOpen();
+        });
+        return;
+      }
+      const m = items.find(x => x.id === st.selectedId) || items[0];
+      st.selectedId = m.id;
       const isFull = m.left <= 0;
       const badgeCls = isFull ? 'cv-badge--done' : m.left === 1 ? 'cv-badge--warn' : '';
       openEl.innerHTML = `
@@ -986,10 +1006,13 @@ footer.closing { height: auto; min-height: 0; padding-block: clamp(72px, 7vw, 10
           <div class="cv-mobile-picker__pills" role="group" aria-label="Filtrar modalidad en móvil">
             ${['Todos', 'Mixto', 'Femenino', 'Masculino'].map(mod => `<button type="button" class="cv-tab-item ${st.mod === mod ? 'is-on' : ''}" data-m-mod="${mod}">${mod}</button>`).join('')}
           </div>
+          <div class="cv-mobile-picker__pills" role="group" aria-label="Filtrar nivel en móvil">
+            ${['Todos', 'Suave', 'Medio', 'Intenso'].map(lvl => `<button type="button" class="cv-tab-item ${st.lvl === lvl ? 'is-on' : ''}" data-m-lvl="${lvl}">${lvl === 'Todos' ? 'Todo nivel' : lvl}</button>`).join('')}
+          </div>
           <div class="cv-f">
             <label for="pMobileMatch">Cambiar partido (${items.length} disponibles)</label>
             <select id="pMobileMatch">
-              ${items.map(x => `<option value="${x.id}" ${x.id === m.id ? 'selected' : ''}>${x.venue} · ${x.time} (${spotsText(x.left)})</option>`).join('')}
+              ${items.map(x => `<option value="${x.id}" ${x.id === m.id ? 'selected' : ''}>${x.venue} · ${x.zone} · ${x.time} (${spotsText(x.left)})</option>`).join('')}
             </select>
           </div>
         </div>
@@ -1035,11 +1058,24 @@ footer.closing { height: auto; min-height: 0; padding-block: clamp(72px, 7vw, 10
           renderOpen();
         });
       });
+      openEl.querySelectorAll('[data-m-lvl]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          st.lvl = btn.dataset.mLvl;
+          document.querySelectorAll('[data-p-lvl]').forEach(x => {
+            const on = x.dataset.pLvl === st.lvl;
+            x.classList.toggle('is-on', on);
+            x.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          renderList();
+          renderOpen();
+        });
+      });
       document.getElementById('pPaySelect').addEventListener('change', e => { st.pay = e.target.value; });
       document.getElementById('pBookBtn').addEventListener('click', () => {
         if (m.left <= 0) return;
         m.left -= 1;
-        st.booking = { matchId: m.id, code: 'CV-' + Math.floor(1000 + Math.random() * 9000) + '-BOG', method: st.pay, total: m.price + m.fee };
+        st.cancelMsg = '';
+        st.booking = { matchId: m.id, code: 'CV-' + Math.floor(1000 + Math.random() * 9000) + '-BOG', method: st.pay, total: m.price + m.fee, active: true };
         st.tab = 'confirm';
         syncTabs();
         renderList();
@@ -1061,7 +1097,7 @@ footer.closing { height: auto; min-height: 0; padding-block: clamp(72px, 7vw, 10
             <div class="cv-f"><label for="pLvl">Nivel autodeclarado</label><select id="pLvl">${lvls.map(l => `<option ${st.userLvl === l ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
             <div class="cv-f"><label for="pGps">Permiso de ubicación</label><select id="pGps"><option value="Solo al buscar" ${st.gps === 'Solo al buscar' ? 'selected' : ''}>Solo al buscar partido</option><option value="Manual" ${st.gps === 'Manual' ? 'selected' : ''}>Desactivada (manual)</option></select></div>
           </div>
-          <label class="cv-chk"><input type="checkbox" id="pLey" checked><span>Autorizo el tratamiento previo e informado de mis datos deportivos conforme a la Ley 1581 de 2012. Teléfono y documento ocultos en listas públicas.</span></label>
+          <label class="cv-chk"><input type="checkbox" id="pLey"><span>Autorizo de forma previa y expresa el tratamiento de mis datos deportivos y verificación con foto real conforme a la Ley 1581 de 2012. Teléfono y documento ocultos en listas públicas.</span></label>
           <div id="pRegMsg" aria-live="polite"></div>
           <div class="cv-pay-row">
             <button type="button" class="btn btn--primary" id="pRegSave">Guardar perfil</button>
@@ -1073,16 +1109,17 @@ footer.closing { height: auto; min-height: 0; padding-block: clamp(72px, 7vw, 10
         const n = document.getElementById('pName').value.trim();
         const ok = document.getElementById('pLey').checked;
         const msg = document.getElementById('pRegMsg');
-        if (!n || !ok) { msg.innerHTML = '<div class="cv-status cv-status--err">Escribe tu nombre y marca la autorización Ley 1581 de 2012.</div>'; return; }
+        if (!n || !ok) { msg.innerHTML = '<div class="cv-status cv-status--err">Escribe tu nombre y marca la autorización expresa Ley 1581 de 2012.</div>'; return; }
         st.userName = n;
         st.zone = document.getElementById('pZone').value;
         st.userLvl = document.getElementById('pLvl').value;
         st.gps = document.getElementById('pGps').value;
-        document.getElementById('appUserChip').textContent = n.split(' ')[0] + ' · KYC';
-        msg.innerHTML = '<div class="cv-status">Perfil guardado como Jugador nuevo · Nivel por verificar. Ubicación: ' + st.gps + '.</div>';
+        document.getElementById('appUserChip').textContent = n.split(' ')[0] + ' · Por verificar';
+        msg.innerHTML = '<div class="cv-status">Perfil guardado como Jugador nuevo · Nivel por verificar (0/3). Ubicación: ' + st.gps + '.</div>';
       });
       document.getElementById('pGoList').addEventListener('click', () => { st.tab = 'matches'; syncTabs(); renderList(); renderOpen(); });
     } else if (st.tab === 'create') {
+      const zones = ['Teusaquillo', 'Chapinero', 'Suba', 'Engativá', 'Fontibón', 'Usaquén'];
       openEl.innerHTML = `
         <div class="cv-open__head">
           <div><p class="cv-open__title">Publicar convocatoria (Organizador)</p><p class="cv-open__sub">Agrega un partido en vivo a la lista con recaudo consolidado.</p></div>
@@ -1091,7 +1128,11 @@ footer.closing { height: auto; min-height: 0; padding-block: clamp(72px, 7vw, 10
         <div class="cv-form">
           <div class="cv-form-2">
             <div class="cv-f"><label for="cVenue">Cancha en Bogotá</label><input id="cVenue" type="text" value="Cancha El Campín 5"></div>
+            <div class="cv-f"><label for="cZone">Localidad</label><select id="cZone">${zones.map(z => `<option ${st.zone === z ? 'selected' : ''}>${z}</option>`).join('')}</select></div>
+          </div>
+          <div class="cv-form-2">
             <div class="cv-f"><label for="cTime">Horario</label><input id="cTime" type="text" value="Mañ 20:00"></div>
+            <div class="cv-f"><label for="cFmt">Formato</label><select id="cFmt"><option>Fútbol 5</option><option>Fútbol 8</option></select></div>
           </div>
           <div class="cv-form-2">
             <div class="cv-f"><label for="cMod">Modalidad</label><select id="cMod"><option>Mixto</option><option>Masculino</option><option>Femenino</option></select></div>
@@ -1107,28 +1148,48 @@ footer.closing { height: auto; min-height: 0; padding-block: clamp(72px, 7vw, 10
       `;
       document.getElementById('pCreateBtn').addEventListener('click', () => {
         const v = document.getElementById('cVenue').value.trim();
+        const leftVal = Number(document.getElementById('cLeft').value);
+        const priceVal = Number(document.getElementById('cPrice').value);
         const cMsg = document.getElementById('cMsg');
         if (!v) { cMsg.innerHTML = '<div class="cv-status cv-status--err">Indica el nombre de la cancha antes de publicar.</div>'; return; }
+        if (!leftVal || leftVal < 1 || leftVal > 10) { cMsg.innerHTML = '<div class="cv-status cv-status--err">Ingresa entre 1 y 10 cupos faltantes.</div>'; return; }
+        if (!priceVal || priceVal < 10000) { cMsg.innerHTML = '<div class="cv-status cv-status--err">La cuota de cancha debe ser de al menos $10.000 COP.</div>'; return; }
         const id = 'm' + (MATCHES.length + 1);
+        const zoneVal = document.getElementById('cZone').value;
         MATCHES.unshift({
-          id, ini: 'NV', tone: '2', venue: v, zone: st.zone || 'Bogotá', time: document.getElementById('cTime').value.trim() || 'Mañ 20:00',
-          fmt: 'Fútbol 5', mod: document.getElementById('cMod').value, lvl: document.getElementById('cLvl').value,
-          left: Math.max(1, Number(document.getElementById('cLeft').value) || 2), price: Math.max(10000, Number(document.getElementById('cPrice').value) || 18000),
+          id, ini: 'NV', tone: '2', venue: v, zone: zoneVal, time: document.getElementById('cTime').value.trim() || 'Mañ 20:00',
+          fmt: document.getElementById('cFmt').value, mod: document.getElementById('cMod').value, lvl: document.getElementById('cLvl').value,
+          left: leftVal, price: priceVal,
           fee: 1500, fp: 'Nuevo', roster: [[st.userName.slice(0,2).toUpperCase(), st.userName + ' (Org.)', 'Verificado KYC', 'Nuevo']]
         });
         st.selectedId = id;
         renderList();
-        cMsg.innerHTML = '<div class="cv-status">Convocatoria publicada en la lista de Bogotá.</div>';
+        cMsg.innerHTML = '<div class="cv-status">Convocatoria publicada en ' + zoneVal + ' (' + document.getElementById('cFmt').value + ') con recaudo consolidado.</div>';
       });
     } else if (st.tab === 'confirm') {
       const m = MATCHES.find(x => x.id === st.booking.matchId) || MATCHES[0];
+      if (!st.booking.active) {
+        openEl.innerHTML = `
+          ${st.cancelMsg ? '<div class="cv-status" role="status">' + st.cancelMsg + '</div>' : ''}
+          <div class="cv-open__head">
+            <div><p class="cv-open__title">Sin reserva activa</p><p class="cv-open__sub">Elige un partido en Bogotá para separar un cupo con retención segura.</p></div>
+          </div>
+          <div><button type="button" class="btn btn--primary" id="pBackMatches">Explorar partidos</button></div>
+        `;
+        document.getElementById('pBackMatches').addEventListener('click', () => { st.tab = 'matches'; syncTabs(); renderList(); renderOpen(); });
+        return;
+      }
       openEl.innerHTML = `
         <div class="cv-status" role="status">Reserva confirmada · Pago retenido vía ${st.booking.method} (${cop(st.booking.total)} COP).</div>
         <div class="cv-open__head">
           <div><p class="cv-open__title">${m.venue} · ${m.zone}</p><p class="cv-open__sub">${m.time} · Código: <strong class="mono">${st.booking.code}</strong> · Jugador: ${st.userName}</p></div>
           <span class="cv-badge cv-badge--ok">QR Activo</span>
         </div>
-        <p class="cv-meta" style="margin:0">Si cancelas con 4 horas de anticipación o el partido no cumple quórum, el monto retenido se libera automáticamente.</p>
+        <p class="cv-meta" style="margin:0">Si cancelas con 4 horas de anticipación o el partido no cumple quórum, el monto retenido se libera automáticamente a tu medio de pago.</p>
+        <div class="cv-pay-row">
+          <button type="button" class="btn btn--secondary" id="pCancelBookBtn">Cancelar reserva (> 4 h)</button>
+          <button type="button" class="btn btn--secondary" id="pBackToListBtn">Volver a partidos</button>
+        </div>
         <div class="cv-checkout">
           <strong>Evaluación post-partido (Fair Play)</strong>
           <div class="cv-pay-row">
@@ -1140,6 +1201,14 @@ footer.closing { height: auto; min-height: 0; padding-block: clamp(72px, 7vw, 10
           <div id="pFpMsg" aria-live="polite">${st.fpSent ? '<div class="cv-status">Calificación de ' + st.fpStars + ' estrellas guardada en reputación.</div>' : ''}</div>
         </div>
       `;
+      document.getElementById('pCancelBookBtn').addEventListener('click', () => {
+        m.left += 1;
+        st.booking.active = false;
+        st.cancelMsg = 'Reserva cancelada con más de 4 h de anticipación. Retención de ' + cop(st.booking.total) + ' COP liberada a ' + st.booking.method + ' y cupo reabierto.';
+        renderList();
+        renderOpen();
+      });
+      document.getElementById('pBackToListBtn').addEventListener('click', () => { st.tab = 'matches'; syncTabs(); renderList(); renderOpen(); });
       openEl.querySelectorAll('[data-fp]').forEach(b => b.addEventListener('click', () => { st.fpStars = Number(b.dataset.fp); st.fpSent = false; renderOpen(); }));
       document.getElementById('pFpBtn').addEventListener('click', () => { st.fpSent = true; renderOpen(); });
     } else {

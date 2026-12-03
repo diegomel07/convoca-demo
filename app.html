@@ -442,15 +442,15 @@ html, body { margin: 0; padding: 0; width: 100%; overflow-x: hidden; background:
             </select>
           </div>
           <label class="check-box">
-            <input type="checkbox" id="reg-kyc" checked>
+            <input type="checkbox" id="reg-kyc">
             <span><strong>Verificación de confianza:</strong> acepto validar mi identidad con foto real. Mi teléfono y documento nunca serán visibles en listas públicas.</span>
           </label>
           <label class="check-box">
             <input type="checkbox" id="reg-ley1581">
             <span><strong>Consentimiento informado (Ley 1581 de 2012):</strong> autorizo el tratamiento previo, expreso e informado de mis datos deportivos y conozco mis derechos ARCO.</span>
           </label>
-          <div class="err-msg" id="reg-err">Marca la autorización de la Ley 1581 de 2012 y escribe tu nombre para continuar.</div>
-          <div class="ok-banner" id="reg-ok" style="display:none">Perfil guardado como Jugador nuevo · Nivel por verificar (3 primeros partidos).</div>
+          <div class="err-msg" id="reg-err" aria-live="polite">Escribe tu nombre y marca ambas autorizaciones (verificación KYC y Ley 1581 de 2012) para continuar.</div>
+          <div class="ok-banner" id="reg-ok" aria-live="polite" style="display:none">Perfil guardado como Jugador nuevo · Nivel por verificar (0/3 partidos).</div>
           <button type="button" class="btn btn--primary" id="btnSaveReg">Guardar perfil y explorar partidos</button>
         </div>
       </section>
@@ -460,7 +460,19 @@ html, body { margin: 0; padding: 0; width: 100%; overflow-x: hidden; background:
         <div class="card" style="gap:8px">
           <div style="display:flex;justify-content:space-between;align-items:center">
             <h3>Partidos abiertos en Bogotá</h3>
-            <span class="tag tag--slate" id="matchCount">6 activos</span>
+            <span class="tag tag--slate" id="matchCount">9 activos</span>
+          </div>
+          <div class="field">
+            <label for="zoneFilter">Localidad en Bogotá</label>
+            <select id="zoneFilter">
+              <option value="Todas">Todas las localidades (6)</option>
+              <option value="Teusaquillo">Teusaquillo</option>
+              <option value="Chapinero">Chapinero</option>
+              <option value="Engativá">Engativá</option>
+              <option value="Suba">Suba</option>
+              <option value="Fontibón">Fontibón</option>
+              <option value="Usaquén">Usaquén</option>
+            </select>
           </div>
           <div class="chips" role="group" aria-label="Filtrar por modalidad" id="modFilters">
             <button type="button" class="chip is-on" data-mod="Todos">Todos</button>
@@ -530,6 +542,23 @@ html, body { margin: 0; padding: 0; width: 100%; overflow-x: hidden; background:
           <div class="field">
             <label for="new-venue">Cancha o complejo (Bogotá)</label>
             <input id="new-venue" type="text" placeholder="Ej. Cancha La 63 · Chapinero" value="Cancha El Campín Sintética">
+          </div>
+          <div class="btn-row btn-row--2">
+            <div class="field">
+              <label for="new-zone">Localidad</label>
+              <select id="new-zone">
+                <option value="Teusaquillo">Teusaquillo</option>
+                <option value="Chapinero">Chapinero</option>
+                <option value="Engativá">Engativá</option>
+                <option value="Suba">Suba</option>
+                <option value="Fontibón">Fontibón</option>
+                <option value="Usaquén">Usaquén</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="new-fmt">Formato</label>
+              <select id="new-fmt"><option>Fútbol 5</option><option>Fútbol 8</option></select>
+            </div>
           </div>
           <div class="field">
             <label for="new-time">Día y horario</label>
@@ -679,18 +708,44 @@ const MATCHES = [
       { ini: 'MC', name: 'María C. (Organizadora)', role: 'Verificada KYC · 19 partidos', fp: '4.9' },
       { ini: 'JD', name: 'Juan D.', role: 'Verificado KYC · 13 partidos', fp: '4.8' }
     ]
+  },
+  {
+    id: 'm7', venue: 'Usaquén 127 F5', zone: 'Usaquén', time: 'Viernes · 20:00',
+    format: 'Fútbol 5', mod: 'Femenino', lvl: 'Medio', spotsLeft: 2, total: 10, price: 17000, fee: 1500, fp: '4.9',
+    roster: [
+      { ini: 'CL', name: 'Camila L. (Organizadora)', role: 'Verificada KYC · 16 partidos', fp: '4.9' },
+      { ini: 'AM', name: 'Andrea M.', role: 'Verificada KYC · 9 partidos', fp: '4.8' }
+    ]
+  },
+  {
+    id: 'm8', venue: 'Campín Sintética F5', zone: 'Teusaquillo', time: 'Sábado · 10:00',
+    format: 'Fútbol 5', mod: 'Mixto', lvl: 'Suave', spotsLeft: 1, total: 10, price: 15000, fee: 1500, fp: '4.8',
+    roster: [
+      { ini: 'FR', name: 'Felipe R. (Organizador)', role: 'Verificado KYC · 11 partidos', fp: '4.8' },
+      { ini: 'LG', name: 'Luisa G.', role: 'Verificada KYC · 6 partidos', fp: '4.7' }
+    ]
+  },
+  {
+    id: 'm9', venue: 'Norte 170 Arena', zone: 'Suba', time: 'Sábado · 16:00',
+    format: 'Fútbol 8', mod: 'Masculino', lvl: 'Intenso', spotsLeft: 2, total: 16, price: 20000, fee: 1500, fp: '4.7',
+    roster: [
+      { ini: 'DV', name: 'David V. (Organizador)', role: 'Verificado KYC · 22 partidos', fp: '4.8' },
+      { ini: 'RP', name: 'Ricardo P.', role: 'Verificado KYC · 10 partidos', fp: '4.7' }
+    ]
   }
 ];
 
 const state = {
   screen: 'home',
+  zone: 'Todas',
   mod: 'Todos',
   lvl: 'Todos',
   selectedId: 'm1',
   payMethod: 'Nequi',
   fpStars: 5,
   user: { name: 'Mateo Ríos', registered: false, gps: 'Solo al buscar partido' },
-  booking: { matchId: 'm1', code: 'CV-8492-BOG', method: 'Nequi', total: 17500 }
+  booking: { matchId: 'm1', code: 'CV-8492-BOG', method: 'Nequi', total: 17500, active: true },
+  cancelNotice: ''
 };
 
 function fmtCOP(n) { return '$' + Number(n).toLocaleString('es-CO') + ' COP'; }
@@ -724,13 +779,19 @@ function go(screenId) {
 
 function renderMatches() {
   const list = document.getElementById('matchList');
-  const filtered = MATCHES.filter(m => (state.mod === 'Todos' || m.mod === state.mod) && (state.lvl === 'Todos' || m.lvl === state.lvl));
+  const filtered = MATCHES.filter(m =>
+    (state.zone === 'Todas' || m.zone === state.zone) &&
+    (state.mod === 'Todos' || m.mod === state.mod) &&
+    (state.lvl === 'Todos' || m.lvl === state.lvl)
+  );
   document.getElementById('matchCount').textContent = filtered.length + (filtered.length === 1 ? ' activo' : ' activos');
   if (!filtered.length) {
-    list.innerHTML = '<div class="card"><h3>Sin convocatorias para este filtro</h3><p>Prueba cambiar la modalidad o el nivel, o crea una nueva convocatoria en tu zona.</p><button type="button" class="btn btn--outline btn--sm" id="btnResetFilters">Restablecer filtros</button></div>';
+    list.innerHTML = '<div class="card"><h3>Sin convocatorias para este filtro</h3><p>Prueba cambiar la localidad, modalidad o nivel, o crea una nueva convocatoria en tu zona.</p><button type="button" class="btn btn--outline btn--sm" id="btnResetFilters">Restablecer filtros</button></div>';
     document.getElementById('btnResetFilters').addEventListener('click', () => {
+      state.zone = 'Todas';
       state.mod = 'Todos';
       state.lvl = 'Todos';
+      document.getElementById('zoneFilter').value = 'Todas';
       document.querySelectorAll('#modFilters .chip').forEach(x => x.classList.toggle('is-on', x.dataset.mod === 'Todos'));
       document.querySelectorAll('#lvlFilters .chip').forEach(x => x.classList.toggle('is-on', x.dataset.lvl === 'Todos'));
       renderMatches();
@@ -809,8 +870,21 @@ function renderDetail() {
 
 function renderTicket() {
   const m = MATCHES.find(x => x.id === state.booking.matchId) || MATCHES[0];
-  document.getElementById('confirmBanner').textContent = `Cupo confirmado · Pago retenido vía ${state.booking.method} (${fmtCOP(state.booking.total)}).`;
-  document.getElementById('ticketCard').innerHTML = `
+  const banner = document.getElementById('confirmBanner');
+  const ticket = document.getElementById('ticketCard');
+  if (!state.booking.active) {
+    banner.textContent = state.cancelNotice || 'No tienes reservas activas en este momento.';
+    ticket.innerHTML = `
+      <span class="tag tag--slate" style="justify-self:center">Sin cupo activo</span>
+      <h3 style="margin:0;font-size:17px">Explora convocatorias en Bogotá</h3>
+      <p style="margin:0;font-size:13px;color:var(--muted)">Cuando separes un cupo, aquí verás tu código QR de ingreso y la opción de cancelación sin penalidad hasta 4 h antes.</p>
+      <button type="button" class="btn btn--primary btn--sm" id="btnBackExploreEmpty">Ver partidos abiertos</button>
+    `;
+    document.getElementById('btnBackExploreEmpty').addEventListener('click', () => go('explore'));
+    return;
+  }
+  banner.textContent = `Cupo confirmado · Pago retenido vía ${state.booking.method} (${fmtCOP(state.booking.total)}).`;
+  ticket.innerHTML = `
     <span class="tag tag--ok" style="justify-self:center">Reserva confirmada</span>
     <h3 style="margin:0;font-size:17px">${m.venue}</h3>
     <p style="margin:0;font-size:13px;color:var(--muted)">${m.zone}, Bogotá · ${m.time}</p>
@@ -829,6 +903,10 @@ function renderTicket() {
       <button type="button" class="ticket__copy" id="btnCopyCode">Copiar</button>
     </div>
     <p style="margin:0;font-size:12.5px;color:var(--muted)">Jugador: ${state.user.name} · Cancelación sin penalidad hasta 4 h antes del encuentro.</p>
+    <div class="btn-row btn-row--2" style="margin-top:4px">
+      <button type="button" class="btn btn--outline btn--sm" id="btnCancelBooking">Cancelar (> 4 h)</button>
+      <button type="button" class="btn btn--outline btn--sm" id="btnBackExplore">Volver a partidos</button>
+    </div>
   `;
   const copyBtn = document.getElementById('btnCopyCode');
   copyBtn.addEventListener('click', () => {
@@ -838,6 +916,13 @@ function renderTicket() {
     copyBtn.textContent = 'Copiado';
     setTimeout(() => { copyBtn.textContent = 'Copiar'; }, 1600);
   });
+  document.getElementById('btnCancelBooking').addEventListener('click', () => {
+    m.spotsLeft += 1;
+    state.booking.active = false;
+    state.cancelNotice = `Reserva cancelada (> 4 h). Retención de ${fmtCOP(state.booking.total)} liberada a ${state.booking.method} y cupo reabierto.`;
+    renderTicket();
+  });
+  document.getElementById('btnBackExplore').addEventListener('click', () => go('explore'));
 }
 
 // Navigation bindings
@@ -849,6 +934,10 @@ document.querySelectorAll('[data-open-match]').forEach(el => {
 });
 
 // Filters
+document.getElementById('zoneFilter').addEventListener('change', e => {
+  state.zone = e.target.value;
+  renderMatches();
+});
 document.querySelectorAll('#modFilters .chip').forEach(ch => {
   ch.addEventListener('click', () => {
     state.mod = ch.dataset.mod;
@@ -867,10 +956,11 @@ document.querySelectorAll('#lvlFilters .chip').forEach(ch => {
 // Registration
 document.getElementById('btnSaveReg').addEventListener('click', () => {
   const name = document.getElementById('reg-name').value.trim();
+  const kyc = document.getElementById('reg-kyc').checked;
   const ley = document.getElementById('reg-ley1581').checked;
   const err = document.getElementById('reg-err');
   const ok = document.getElementById('reg-ok');
-  if (!name || !ley) {
+  if (!name || !kyc || !ley) {
     err.classList.add('is-on');
     ok.style.display = 'none';
     return;
@@ -880,7 +970,7 @@ document.getElementById('btnSaveReg').addEventListener('click', () => {
   state.user.registered = true;
   state.user.gps = document.getElementById('reg-gps').value === 'solo-uso' ? 'Solo al buscar partido' : 'Desactivada (localidad manual)';
   document.getElementById('gpsStatusLabel').textContent = state.user.gps;
-  document.getElementById('userBadgeBtn').textContent = name.split(' ')[0] + ' · Verificado';
+  document.getElementById('userBadgeBtn').textContent = name.split(' ')[0] + ' · Por verificar';
   ok.style.display = 'block';
   setTimeout(() => go('explore'), 650);
 });
@@ -896,7 +986,8 @@ document.getElementById('btnConfirmBooking').addEventListener('click', () => {
   const m = MATCHES.find(x => x.id === state.selectedId) || MATCHES[0];
   if (m.spotsLeft <= 0) return;
   m.spotsLeft -= 1;
-  state.booking = { matchId: m.id, code: 'CV-' + Math.floor(1000 + Math.random() * 9000) + '-BOG', method: state.payMethod, total: m.price + m.fee };
+  state.cancelNotice = '';
+  state.booking = { matchId: m.id, code: 'CV-' + Math.floor(1000 + Math.random() * 9000) + '-BOG', method: state.payMethod, total: m.price + m.fee, active: true };
   go('confirm');
 });
 
@@ -921,25 +1012,41 @@ document.getElementById('btnSaveFp').addEventListener('click', () => {
 // Create match
 document.getElementById('btnCreateMatch').addEventListener('click', () => {
   const venue = document.getElementById('new-venue').value.trim();
+  const zone = document.getElementById('new-zone').value;
+  const format = document.getElementById('new-fmt').value;
+  const spots = Number(document.getElementById('new-spots').value);
+  const price = Number(document.getElementById('new-price').value);
   const err = document.getElementById('createErr');
   const ok = document.getElementById('createOk');
   if (!venue) {
+    err.textContent = 'Escribe el nombre de la cancha para publicar la convocatoria.';
     err.classList.add('is-on');
     ok.style.display = 'none';
     document.getElementById('new-venue').focus();
+    return;
+  }
+  if (!spots || spots < 1 || spots > 10) {
+    err.textContent = 'Ingresa entre 1 y 10 cupos faltantes.';
+    err.classList.add('is-on');
+    ok.style.display = 'none';
+    return;
+  }
+  if (!price || price < 10000) {
+    err.textContent = 'La cuota de cancha debe ser de al menos $10.000 COP.';
+    err.classList.add('is-on');
+    ok.style.display = 'none';
     return;
   }
   err.classList.remove('is-on');
   const time = document.getElementById('new-time').value.trim() || 'Mañana · 20:00';
   const mod = document.getElementById('new-mod').value;
   const lvl = document.getElementById('new-lvl').value;
-  const spots = Math.max(1, Number(document.getElementById('new-spots').value) || 2);
-  const price = Math.max(10000, Number(document.getElementById('new-price').value) || 18000);
   const id = 'm' + (MATCHES.length + 1);
   MATCHES.unshift({
-    id, venue, zone: 'Bogotá', time, format: 'Fútbol 5', mod, lvl, spotsLeft: spots, total: 10, price, fee: 1500, fp: 'Nuevo',
+    id, venue, zone, time, format, mod, lvl, spotsLeft: spots, total: format === 'Fútbol 8' ? 16 : 10, price, fee: 1500, fp: 'Nuevo',
     roster: [{ ini: state.user.name.slice(0,2).toUpperCase(), name: state.user.name + ' (Organizador)', role: 'Verificado KYC', fp: 'Nuevo' }]
   });
+  ok.textContent = `Convocatoria publicada en ${zone} (${format}). Se enviaron alertas a jugadores compatibles.`;
   ok.style.display = 'block';
   state.selectedId = id;
   setTimeout(() => go('explore'), 700);
